@@ -41,6 +41,7 @@
 | D29 | Commerce | Every Buy button goes through our own redirect link (click logging, affiliate tag where available) |
 | D30 | Commerce | Sponsored challenges: each entrant gets one free one-wear loan of a sponsored item (player's choice); keep it for coins afterwards. No 5-star prize |
 | D31 | Identity | Guest play allowed; progress is lost on device change or data clear, and players are told so. Login required for borrowing from friends and connecting social accounts |
+| D32 | Identity | Real-money purchases prompt guests to log in; they can continue as a guest after a warning that purchases can't be recovered |
 
 ---
 
@@ -299,6 +300,10 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 - **Upgrade to an account:** logging in (Apple, Google or an email link, no passwords) attaches to the same record. Nothing is moved.
 - **Safeguards:** the 18+ date-of-birth check runs on first launch, before guest play. Guest accounts per device are limited, and Apple and Google app-integrity checks confirm requests come from a real, unmodified app, to stop bots farming Tags or flooding votes.
 
+### D32. Guest purchases
+- **Decision:** when a guest taps a real-money purchase, we ask them to log in. They can **continue as a guest** after a clear warning that purchases can't be recovered if they lose the device or clear the app's data.
+- **Support process:** every purchase receipt is stored on our server against the anonymous account. If a guest loses access and gives support their Apple or Google order number, support can find and reconnect the account by hand. Best effort, not guaranteed.
+
 ---
 
 ## Parked items
@@ -312,7 +317,7 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 
 | # | Question | Options | Recommendation |
 |---|---|---|---|
-| Q16 | Can guests make real-money purchases? | A: login required to buy (consumable coin packs can't be restored if a guest loses the device). B: guests can buy, with a warning | A |
+| Q17 | Are players visible to each other at launch? | A: fully anonymous (no names, profiles or leaderboards; no moderation). B: public stylist name + leaderboard (names filtered, report button). C: full public profiles | B. Vote tab stays anonymous either way |
 | — | Daily challenge from launch, or start lighter in Phase 2? | Daily from launch, or 3 a week + weekly | Daily from launch (assumed in D12) |
 
 ## Areas still to cover
@@ -324,6 +329,6 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 5. ~~Voting and ranking~~
 6. ~~Economy~~ (game numbers; ledger and payments are covered under platform)
 7. ~~Commerce~~: Shop the look, affiliate attribution, sponsored challenges, brand portal
-8. **Identity, social and safety** (in progress: Q16): accounts, friends and borrowing, moderation, 18+ and a later teen mode
+8. **Identity, social and safety** (in progress: Q17): accounts, friends and borrowing, moderation, 18+ and a later teen mode
 9. Data and analytics: retention metrics for the Phase 2 go/no-go, the later trend-data product
 10. Platform and infrastructure: web to native, services, scaling and cost
