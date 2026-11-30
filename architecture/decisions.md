@@ -39,6 +39,7 @@
 | D27 | Economy | A simple, Covet-style economy with fixed numbers: items at real price in coins, a fixed prize table per star, fixed packs. The starting table is locked; all values are live settings |
 | D28 | Commerce | Brands onboarded by hand through an internal admin tool at launch. Self-serve brand portal later, at Store size |
 | D29 | Commerce | Every Buy button goes through our own redirect link (click logging, affiliate tag where available) |
+| D30 | Commerce | Sponsored challenges: each entrant gets one free one-wear loan of a sponsored item; keep it for coins afterwards |
 
 ---
 
@@ -279,6 +280,13 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 - Where the brand has an affiliate program, the redirect adds the affiliate tag, so we can attribute sales and earn commission. Otherwise we still have click counts.
 - Clicking Buy is never rewarded (`context.md`).
 
+### D30. One free loan per sponsored challenge
+- **Decision:** in a sponsored challenge, each entrant gets **one** sponsored item on a free one-wear loan, usable only in that challenge. Other sponsored items must be owned (bought with coins). After results: "Keep it for N coins" and "Buy the real one".
+- **Why:** maximum entries for the brand, no paywall for free players (D26), and the coin economy stays intact.
+- **Brand data:** the **keep rate** (players who spent coins to keep the item after trying it) is a strong desire signal for brand reports.
+- **What it means for the build:** a closet item has a type (owned or loan). A loan is tied to one challenge and expires when submissions close.
+- **Open:** does the player choose which sponsored item to borrow, or does the brand pick one hero item? Do 5-star looks win the item?
+
 ---
 
 ## Parked items
@@ -292,7 +300,7 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 
 | # | Question | Options | Recommendation |
 |---|---|---|---|
-| Q14 | How do players get a sponsored challenge's theme items? | A: buy with coins (a paywall for free players, fewer entries for the brand). B: free one-wear loan for that challenge, keep it for coins afterwards (max entries, economy intact, gives brands a "keep rate"). C: free gift to keep (weakens the coin economy) | B, plus the item as a prize for 5-star looks |
+| Q14 | Sponsored loan details (D30) | Player chooses which item to borrow vs brand picks a hero item; 5-star looks win the item or not | Player chooses; 5-star prize only if the PM wants it |
 | — | Daily challenge from launch, or start lighter in Phase 2? | Daily from launch, or 3 a week + weekly | Daily from launch (assumed in D12) |
 
 ## Areas still to cover
