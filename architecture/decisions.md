@@ -327,16 +327,21 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 | Need | Tool |
 |---|---|
 | App (web, then iOS and Android) | Expo (React Native), one codebase |
-| Database, logins, file storage, scheduled jobs, small server functions | Supabase (Postgres; anonymous logins that upgrade to accounts; Apple, Google, email link) |
+| Database, logins, scheduled jobs, server functions | Supabase (Postgres; anonymous logins that upgrade to accounts; Apple, Google, email link) |
 | Challenge timing | Scheduled jobs in Supabase |
-| Buy-link redirect (D29) | A Supabase server function |
+| Image storage (avatar layers, product photos, share cards) | Cloudflare R2 (no download fees) |
+| Buy-link redirect (D29) | Cloudflare Worker |
+| Domain and DNS | Cloudflare Registrar and DNS |
+| Bot protection for guest sign-up on web (D31) | Cloudflare Turnstile |
 | Payments, Phase 2 (web) | Stripe Checkout |
 | Payments, Phase 3 (native) | RevenueCat over Apple and Google purchases |
 | Art pipeline (D6) | A script calling an AI image API (e.g. Gemini) + a review screen in the admin tool |
 | Admin tool (D28) | Hidden admin pages in the same app |
 | Analytics | PostHog |
 | Error tracking | Sentry |
-| Web hosting | Vercel or Cloudflare Pages |
+| Web hosting | Cloudflare Pages |
+
+**Why Cloudflare + Supabase:** the founder already has a Cloudflare account. Cloudflare handles hosting, images, links, domain and bot protection (all free at Phase 2). Supabase keeps the database and logins, because Cloudflare's D1 has no built-in anonymous-to-account upgrade (D31), and coins, Tags and purchases need Postgres.
 
 **Estimated Phase 2 cost:** Supabase Pro ~$25 + AI images ~$15–40 + domain ~$2 + free tiers ≈ **$45–70 a month**. Stripe and RevenueCat take a share of revenue rather than a fee.
 
@@ -354,7 +359,7 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 
 | # | Question | Options | Recommendation |
 |---|---|---|---|
-| Q20 | Any existing tool preferences (e.g. Firebase) before the stack is locked? | Proposed stack above | Go with the proposed stack |
+| Q20 | Lock the stack (Supabase + Cloudflare + Expo)? | Proposed stack above | Lock it and write the tech design |
 | — | Daily challenge from launch, or start lighter in Phase 2? | Daily from launch, or 3 a week + weekly | Daily from launch (assumed in D12) |
 
 ## Areas still to cover
