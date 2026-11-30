@@ -43,6 +43,7 @@
 | D31 | Identity | Guest play allowed; progress is lost on device change or data clear, and players are told so. Login required for borrowing from friends and connecting social accounts |
 | D32 | Identity | Real-money purchases prompt guests to log in; they can continue as a guest after a warning that purchases can't be recovered |
 | D33 | Identity | Public stylist names and leaderboards at launch. Full public profiles considered as the game grows |
+| D34 | Platform | Built by the founder with AI coding tools. Phase 2 running costs under $100 a month |
 
 ---
 
@@ -316,6 +317,31 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 
 ---
 
+## Platform and infrastructure
+
+### D34. Solo build, under $100 a month
+- **Decision:** the founder builds it with AI coding tools. Phase 2 (200 players) runs for under $100 a month.
+- **What it means:** one codebase, one managed backend, as few moving parts as possible. No microservices. The "services" are modules inside one backend. The art pipeline is a batch tool run weekly, not a server.
+
+### Proposed stack (pending confirmation)
+| Need | Tool |
+|---|---|
+| App (web, then iOS and Android) | Expo (React Native), one codebase |
+| Database, logins, file storage, scheduled jobs, small server functions | Supabase (Postgres; anonymous logins that upgrade to accounts; Apple, Google, email link) |
+| Challenge timing | Scheduled jobs in Supabase |
+| Buy-link redirect (D29) | A Supabase server function |
+| Payments, Phase 2 (web) | Stripe Checkout |
+| Payments, Phase 3 (native) | RevenueCat over Apple and Google purchases |
+| Art pipeline (D6) | A script calling an AI image API (e.g. Gemini) + a review screen in the admin tool |
+| Admin tool (D28) | Hidden admin pages in the same app |
+| Analytics | PostHog |
+| Error tracking | Sentry |
+| Web hosting | Vercel or Cloudflare Pages |
+
+**Estimated Phase 2 cost:** Supabase Pro ~$25 + AI images ~$15–40 + domain ~$2 + free tiers ≈ **$45–70 a month**. Stripe and RevenueCat take a share of revenue rather than a fee.
+
+---
+
 ## Parked items
 
 | ID | Item | Notes |
@@ -328,7 +354,7 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 
 | # | Question | Options | Recommendation |
 |---|---|---|---|
-| Q19 | Who builds it, and what monthly running cost is acceptable for Phase 2? | A: founder with AI coding tools (+ freelancer). B: small hired team. C: agency | Either way: one React Native + Expo codebase (mobile web in Phase 2, app stores in Phase 3), managed services for logins, database and payments, a separate art pipeline service |
+| Q20 | Any existing tool preferences (e.g. Firebase) before the stack is locked? | Proposed stack above | Go with the proposed stack |
 | — | Daily challenge from launch, or start lighter in Phase 2? | Daily from launch, or 3 a week + weekly | Daily from launch (assumed in D12) |
 
 ## Areas still to cover
@@ -342,4 +368,4 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 7. ~~Commerce~~: Shop the look, affiliate attribution, sponsored challenges, brand portal
 8. ~~Identity, social and safety~~: accounts, friends and borrowing, moderation, 18+ and a later teen mode
 9. Data and analytics (parked as P3): retention metrics for the Phase 2 go/no-go, the later trend-data product
-10. **Platform and infrastructure** (in progress: Q19): web to native, services, scaling and cost
+10. **Platform and infrastructure** (in progress: Q20): web to native, services, scaling and cost
