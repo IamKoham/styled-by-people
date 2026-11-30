@@ -38,6 +38,7 @@
 | D26 | Economy | Free players get just enough to get going; anything extra means buying. The pressure is gentle, never a wall |
 | D27 | Economy | A simple, Covet-style economy with fixed numbers: items at real price in coins, a fixed prize table per star, fixed packs. The starting table is locked; all values are live settings |
 | D28 | Commerce | Brands onboarded by hand through an internal admin tool at launch. Self-serve brand portal later, at Store size |
+| D29 | Commerce | Every Buy button goes through our own redirect link (click logging, affiliate tag where available) |
 
 ---
 
@@ -273,7 +274,7 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 - **Decision:** at launch and in Phase 2, the team collects items from brands (email, spreadsheet) and enters them through an **internal admin tool**. A **self-serve brand portal** comes later, at Store size (~300 items a week).
 - **What it means for the build:** the admin tool follows the same pipeline steps a portal would (upload → art → review → brand approval → publish), so the portal later is just a brand-facing screen on the same pipeline.
 
-### Proposed: Buy-link tracking (architect's proposal, to confirm in the design doc)
+### D29. Buy links go through our own redirect
 - Every Buy button goes through our own redirect link, which logs the click (item, look, challenge) and then sends the player to the brand or retailer.
 - Where the brand has an affiliate program, the redirect adds the affiliate tag, so we can attribute sales and earn commission. Otherwise we still have click counts.
 - Clicking Buy is never rewarded (`context.md`).
@@ -291,7 +292,7 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 
 | # | Question | Options | Recommendation |
 |---|---|---|---|
-| Q14 | How do players get a sponsored challenge's theme items? | A: buy with coins. B: free one-wear loan for that challenge, buy to keep. C: free gift to keep | B |
+| Q14 | How do players get a sponsored challenge's theme items? | A: buy with coins (a paywall for free players, fewer entries for the brand). B: free one-wear loan for that challenge, keep it for coins afterwards (max entries, economy intact, gives brands a "keep rate"). C: free gift to keep (weakens the coin economy) | B, plus the item as a prize for 5-star looks |
 | — | Daily challenge from launch, or start lighter in Phase 2? | Daily from launch, or 3 a week + weekly | Daily from launch (assumed in D12) |
 
 ## Areas still to cover
