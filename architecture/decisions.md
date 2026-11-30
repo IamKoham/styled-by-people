@@ -42,6 +42,7 @@
 | D30 | Commerce | Sponsored challenges: each entrant gets one free one-wear loan of a sponsored item (player's choice); keep it for coins afterwards. No 5-star prize |
 | D31 | Identity | Guest play allowed; progress is lost on device change or data clear, and players are told so. Login required for borrowing from friends and connecting social accounts |
 | D32 | Identity | Real-money purchases prompt guests to log in; they can continue as a guest after a warning that purchases can't be recovered |
+| D33 | Identity | Public stylist names and leaderboards at launch. Full public profiles considered as the game grows |
 
 ---
 
@@ -304,6 +305,15 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 - **Decision:** when a guest taps a real-money purchase, we ask them to log in. They can **continue as a guest** after a clear warning that purchases can't be recovered if they lose the device or clear the app's data.
 - **Support process:** every purchase receipt is stored on our server against the anonymous account. If a guest loses access and gives support their Apple or Google order number, support can find and reconnect the account by hand. Best effort, not guaranteed.
 
+### D33. Stylist names and leaderboards
+- **Decision:** at launch, players have a public **stylist name** and appear on **leaderboards**. Full public profiles (past looks, badges, browsable) come later as the game grows.
+- **Defaults (architect's proposal):**
+  - Every player gets an automatic name at first launch (e.g. "Stylist 4821") and can change it. Names go through an offensive-word filter and have a report button. Names are the only free text at launch.
+  - Leaderboards: top stylists per challenge, and a season leaderboard by total stars.
+  - Ties (many 5-star looks) are broken by the hidden score. The percentage is never shown (D22).
+  - The Vote tab stays anonymous. Names appear only on leaderboards and results.
+  - Teen mode (later) is a separate audience with its own data, never mixed with adults.
+
 ---
 
 ## Parked items
@@ -317,7 +327,7 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 
 | # | Question | Options | Recommendation |
 |---|---|---|---|
-| Q17 | Are players visible to each other at launch? | A: fully anonymous (no names, profiles or leaderboards; no moderation). B: public stylist name + leaderboard (names filtered, report button). C: full public profiles | B. Vote tab stays anonymous either way |
+| Q18 | Phase 2 dashboard metrics | Retention (D1/D7/D30, daily actives); core loop (entries per challenge, votes per player, results opened); fair voting (head-to-head spread, zero-vote looks); economy health (Tags and coins held, players stuck without Tags, items out of wears); money (% paying, revenue per payer, packs sold); commerce (Buy-click rate, loan keep rate); funnel (guest → account, first → second look) | Confirm or edit the list |
 | — | Daily challenge from launch, or start lighter in Phase 2? | Daily from launch, or 3 a week + weekly | Daily from launch (assumed in D12) |
 
 ## Areas still to cover
@@ -329,6 +339,6 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 5. ~~Voting and ranking~~
 6. ~~Economy~~ (game numbers; ledger and payments are covered under platform)
 7. ~~Commerce~~: Shop the look, affiliate attribution, sponsored challenges, brand portal
-8. **Identity, social and safety** (in progress: Q17): accounts, friends and borrowing, moderation, 18+ and a later teen mode
-9. Data and analytics: retention metrics for the Phase 2 go/no-go, the later trend-data product
+8. ~~Identity, social and safety~~: accounts, friends and borrowing, moderation, 18+ and a later teen mode
+9. **Data and analytics** (in progress: Q18): retention metrics for the Phase 2 go/no-go, the later trend-data product
 10. Platform and infrastructure: web to native, services, scaling and cost
