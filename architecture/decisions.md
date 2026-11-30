@@ -322,12 +322,13 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 |---|---|---|
 | P1 | How we get clothing photos and the rights to generate from them | Raised: AI output from a brand's photo may count as a derivative work needing permission; affiliate image licences usually forbid modification; garment designs are mostly unprotected in the US, but prints, graphics and logos can be. Options discussed: shooting products ourselves, brand opt-in through a portal. The PM believes there are more options. Revisit |
 | P2 | Legal review timing | Proposed moving the IP lawyer review from Phase 3 to before Phase 2 (when 200 real players see the product). Not yet confirmed |
+| P3 | Phase 2 dashboard metrics | Draft list: retention (D1/D7/D30, daily actives); core loop (entries per challenge, votes per player, results opened); fair voting (head-to-head spread, zero-vote looks); economy health (Tags and coins held, players stuck without Tags, items out of wears); money (% paying, revenue per payer, packs sold); commerce (Buy-click rate, loan keep rate); funnel (guest → account, first → second look). The event list is derived from it. Revisit |
 
 ## Pending questions
 
 | # | Question | Options | Recommendation |
 |---|---|---|---|
-| Q18 | Phase 2 dashboard metrics | Retention (D1/D7/D30, daily actives); core loop (entries per challenge, votes per player, results opened); fair voting (head-to-head spread, zero-vote looks); economy health (Tags and coins held, players stuck without Tags, items out of wears); money (% paying, revenue per payer, packs sold); commerce (Buy-click rate, loan keep rate); funnel (guest → account, first → second look) | Confirm or edit the list |
+| Q19 | Who builds it, and what monthly running cost is acceptable for Phase 2? | A: founder with AI coding tools (+ freelancer). B: small hired team. C: agency | Either way: one React Native + Expo codebase (mobile web in Phase 2, app stores in Phase 3), managed services for logins, database and payments, a separate art pipeline service |
 | — | Daily challenge from launch, or start lighter in Phase 2? | Daily from launch, or 3 a week + weekly | Daily from launch (assumed in D12) |
 
 ## Areas still to cover
@@ -340,5 +341,5 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 6. ~~Economy~~ (game numbers; ledger and payments are covered under platform)
 7. ~~Commerce~~: Shop the look, affiliate attribution, sponsored challenges, brand portal
 8. ~~Identity, social and safety~~: accounts, friends and borrowing, moderation, 18+ and a later teen mode
-9. **Data and analytics** (in progress: Q18): retention metrics for the Phase 2 go/no-go, the later trend-data product
-10. Platform and infrastructure: web to native, services, scaling and cost
+9. Data and analytics (parked as P3): retention metrics for the Phase 2 go/no-go, the later trend-data product
+10. **Platform and infrastructure** (in progress: Q19): web to native, services, scaling and cost
