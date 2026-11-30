@@ -36,6 +36,7 @@
 | D24 | Voting | Pairing aims for roughly equal head-to-heads for every look, and never zero |
 | D25 | Scoring | Zero votes: refund entry Tags, show "No votes this time", keep the look, count it for the series bonus |
 | D26 | Economy | Free players get just enough to get going; anything extra means buying. The pressure is gentle, never a wall |
+| D27 | Economy | A simple, Covet-style economy with fixed numbers: items at real price in coins, a fixed prize table per star, fixed packs. The starting table is locked; all values are live settings |
 
 ---
 
@@ -242,21 +243,26 @@ OUT: buy items (real price 1:1),              OUT: challenge entry (5 Tags)
 ```
 Key connection: wears consumed per week (≈ entries × items per look) set coin demand, so wears per item and coin prizes must be tuned together.
 
-### Draft numbers (not decided; to be tested in the simulator)
-| Setting | Draft |
+### D27. Simple fixed economy (starting values locked)
+- **Decision:** a simple economy like Covet's. Items cost their real price in coins. Challenges pay a fixed prize table per star. Packs have fixed prices. No formulas tied to catalog prices.
+- **Real prices are a check, not a formula:** once the first real catalog exists, check that a dedicated free player's prize income buys roughly enough real-priced items to keep going, with a small gap (D26).
+- **Who earns what:** voting pays Tags only (D21). Coins come from your own look's stars when a challenge ends.
+- **Starting values (all live settings, tuned in Phase 2):**
+
+| Setting | Starting value |
 |---|---|
-| Typical 3-item look | ~$140 (top ~$35, bottoms ~$45, shoes ~$60, outerwear ~$80, accessory ~$20) |
-| Wears per item | Basics 12, trend pieces 5 (average ~8) |
-| Starter closet | ~8 free basics |
 | Starting coins | 150 |
-| Coins per star | ~4 (3★ ≈ 12 coins), plus a bigger weekly prize and series bonuses |
-| Daily Tag gift | 4, cap 20 |
-| Voting | 2 Tags per 3 votes, up to 10 Tags a day |
+| Starter closet | ~8 free basics |
+| Coins per star (daily challenge) | 1★ 5 · 2★ 10 · 3★ 15 · 4★ 25 · 5★ 40 |
+| Weekly challenge prize | 2× the daily amounts |
+| Series completion bonus | 100 coins + an exclusive item |
+| Wears per item | Basics 12, trend pieces 5 |
+| Daily Tag gift / cap | 4 / 20 (bought Tags can go above the cap) |
+| Tags for voting | 2 Tags per 3 votes, up to 10 Tags a day |
+| Challenge entry | 5 Tags |
 | Coins → Tags | 25 coins = 5 Tags |
 | Coin pack | $4.99 = 500 coins |
 | Monthly card | $4.99 = 50 coins + 3 Tags a day for 30 days |
-
-Target outcome: a dedicated free player enters every daily challenge, can do the weekly with extra voting, and ends each week about $20–30 of coins short of what they'd like.
 
 ---
 
@@ -271,7 +277,6 @@ Target outcome: a dedicated free player enters every daily challenge, can do the
 
 | # | Question | Options | Recommendation |
 |---|---|---|---|
-| Q11 | How many coins does a $4.99 pack buy? (coins are pegged 1:1 to real prices) | 100 (a $65 outfit ≈ $3.25), 500 (≈ $0.65), 1,500 (≈ $0.22) | ~500, so one pack ≈ 6–8 challenge looks; tune from Phase 2 data as a live setting |
 | — | Daily challenge from launch, or start lighter in Phase 2? | Daily from launch, or 3 a week + weekly | Daily from launch (assumed in D12) |
 
 ## Areas still to cover
@@ -281,7 +286,7 @@ Target outcome: a dedicated free player enters every daily challenge, can do the
 3. ~~Avatar and rendering~~
 4. ~~Challenge lifecycle~~
 5. ~~Voting and ranking~~
-6. **Economy** (in progress: Q11): coins, Tags and wears as a ledger, purchases, fraud, web and app-store payments
+6. ~~Economy~~ (game numbers; ledger and payments are covered under platform)
 7. Commerce: Shop the look, affiliate attribution, sponsored challenges, brand portal
 8. Identity, social and safety: accounts, friends and borrowing, moderation, 18+ and a later teen mode
 9. Data and analytics: retention metrics for the Phase 2 go/no-go, the later trend-data product
