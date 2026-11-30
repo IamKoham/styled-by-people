@@ -37,6 +37,7 @@
 | D25 | Scoring | Zero votes: refund entry Tags, show "No votes this time", keep the look, count it for the series bonus |
 | D26 | Economy | Free players get just enough to get going; anything extra means buying. The pressure is gentle, never a wall |
 | D27 | Economy | A simple, Covet-style economy with fixed numbers: items at real price in coins, a fixed prize table per star, fixed packs. The starting table is locked; all values are live settings |
+| D28 | Commerce | Brands onboarded by hand through an internal admin tool at launch. Self-serve brand portal later, at Store size |
 
 ---
 
@@ -266,6 +267,19 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 
 ---
 
+## Commerce
+
+### D28. Brands onboarded by hand at launch
+- **Decision:** at launch and in Phase 2, the team collects items from brands (email, spreadsheet) and enters them through an **internal admin tool**. A **self-serve brand portal** comes later, at Store size (~300 items a week).
+- **What it means for the build:** the admin tool follows the same pipeline steps a portal would (upload → art → review → brand approval → publish), so the portal later is just a brand-facing screen on the same pipeline.
+
+### Proposed: Buy-link tracking (architect's proposal, to confirm in the design doc)
+- Every Buy button goes through our own redirect link, which logs the click (item, look, challenge) and then sends the player to the brand or retailer.
+- Where the brand has an affiliate program, the redirect adds the affiliate tag, so we can attribute sales and earn commission. Otherwise we still have click counts.
+- Clicking Buy is never rewarded (`context.md`).
+
+---
+
 ## Parked items
 
 | ID | Item | Notes |
@@ -277,6 +291,7 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 
 | # | Question | Options | Recommendation |
 |---|---|---|---|
+| Q14 | How do players get a sponsored challenge's theme items? | A: buy with coins. B: free one-wear loan for that challenge, buy to keep. C: free gift to keep | B |
 | — | Daily challenge from launch, or start lighter in Phase 2? | Daily from launch, or 3 a week + weekly | Daily from launch (assumed in D12) |
 
 ## Areas still to cover
@@ -287,7 +302,7 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 4. ~~Challenge lifecycle~~
 5. ~~Voting and ranking~~
 6. ~~Economy~~ (game numbers; ledger and payments are covered under platform)
-7. Commerce: Shop the look, affiliate attribution, sponsored challenges, brand portal
+7. **Commerce** (in progress: Q14): Shop the look, affiliate attribution, sponsored challenges, brand portal
 8. Identity, social and safety: accounts, friends and borrowing, moderation, 18+ and a later teen mode
 9. Data and analytics: retention metrics for the Phase 2 go/no-go, the later trend-data product
 10. Platform and infrastructure: web to native, services, scaling and cost
