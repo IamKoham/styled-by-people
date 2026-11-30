@@ -1,6 +1,6 @@
 # Architecture decisions
 
-*Started 25 November 2026. A running log of tech-design decisions made in architect and PM sessions. Read `context.md` on the `project-materials` branch for the product concept.*
+*Started 25 November 2026. The technical design built from these decisions is in `tech-design.md`. A running log of tech-design decisions made in architect and PM sessions. Read `context.md` on the `project-materials` branch for the product concept.*
 
 **How to read this:** each decision has an ID, what was decided, why, and what it means for the build. Parked items and pending questions are at the end. Cost figures are rough estimates, not quotes.
 
@@ -44,6 +44,7 @@
 | D32 | Identity | Real-money purchases prompt guests to log in; they can continue as a guest after a warning that purchases can't be recovered |
 | D33 | Identity | Public stylist names and leaderboards at launch. Full public profiles considered as the game grows |
 | D34 | Platform | Built by the founder with AI coding tools. Phase 2 running costs under $100 a month |
+| D35 | Platform | Stack locked: Expo + Supabase + Cloudflare (Pages, R2, Workers, DNS, Turnstile) + Stripe, later RevenueCat + PostHog + Sentry. Full design in `tech-design.md` |
 
 ---
 
@@ -323,7 +324,7 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 - **Decision:** the founder builds it with AI coding tools. Phase 2 (200 players) runs for under $100 a month.
 - **What it means:** one codebase, one managed backend, as few moving parts as possible. No microservices. The "services" are modules inside one backend. The art pipeline is a batch tool run weekly, not a server.
 
-### Proposed stack (pending confirmation)
+### D35. Stack (locked)
 | Need | Tool |
 |---|---|
 | App (web, then iOS and Android) | Expo (React Native), one codebase |
@@ -359,7 +360,6 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 
 | # | Question | Options | Recommendation |
 |---|---|---|---|
-| Q20 | Lock the stack (Supabase + Cloudflare + Expo)? | Proposed stack above | Lock it and write the tech design |
 | — | Daily challenge from launch, or start lighter in Phase 2? | Daily from launch, or 3 a week + weekly | Daily from launch (assumed in D12) |
 
 ## Areas still to cover
@@ -373,4 +373,4 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 7. ~~Commerce~~: Shop the look, affiliate attribution, sponsored challenges, brand portal
 8. ~~Identity, social and safety~~: accounts, friends and borrowing, moderation, 18+ and a later teen mode
 9. Data and analytics (parked as P3): retention metrics for the Phase 2 go/no-go, the later trend-data product
-10. **Platform and infrastructure** (in progress: Q20): web to native, services, scaling and cost
+10. ~~Platform and infrastructure~~: web to native, services, scaling and cost
