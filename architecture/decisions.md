@@ -40,6 +40,7 @@
 | D28 | Commerce | Brands onboarded by hand through an internal admin tool at launch. Self-serve brand portal later, at Store size |
 | D29 | Commerce | Every Buy button goes through our own redirect link (click logging, affiliate tag where available) |
 | D30 | Commerce | Sponsored challenges: each entrant gets one free one-wear loan of a sponsored item (player's choice); keep it for coins afterwards. No 5-star prize |
+| D31 | Identity | Guest play allowed; progress is lost on device change or data clear, and players are told so. Login required for borrowing from friends and connecting social accounts |
 
 ---
 
@@ -290,6 +291,16 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 
 ---
 
+## Identity, social and safety
+
+### D31. Guest play
+- **Decision:** players can play as guests. We tell them clearly that guest progress is lost if they change device or clear the app's data, and prompt them to log in. **Login is required** to borrow from friends and to connect social media accounts.
+- **Technical note (no change for players):** guest data is stored on **our server under an anonymous account**, not only on the device. The device holds only a key to it. Why: data held on the device can be edited (free coins), and looks and votes are shared with other players anyway. Losing the device loses the key, which gives the experience described above.
+- **Upgrade to an account:** logging in (Apple, Google or an email link, no passwords) attaches to the same record. Nothing is moved.
+- **Safeguards:** the 18+ date-of-birth check runs on first launch, before guest play. Guest accounts per device are limited, and Apple and Google app-integrity checks confirm requests come from a real, unmodified app, to stop bots farming Tags or flooding votes.
+
+---
+
 ## Parked items
 
 | ID | Item | Notes |
@@ -301,7 +312,7 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 
 | # | Question | Options | Recommendation |
 |---|---|---|---|
-| Q15 | How do players sign up? | A: account first. B: play the guided first challenge as a guest, create an account on submitting ("Save your look and get your results"). C: guest play indefinitely | B; sign in with Apple, Google or an email link (no passwords); self-declared date-of-birth age gate for 18+ |
+| Q16 | Can guests make real-money purchases? | A: login required to buy (consumable coin packs can't be restored if a guest loses the device). B: guests can buy, with a warning | A |
 | — | Daily challenge from launch, or start lighter in Phase 2? | Daily from launch, or 3 a week + weekly | Daily from launch (assumed in D12) |
 
 ## Areas still to cover
@@ -313,6 +324,6 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 5. ~~Voting and ranking~~
 6. ~~Economy~~ (game numbers; ledger and payments are covered under platform)
 7. ~~Commerce~~: Shop the look, affiliate attribution, sponsored challenges, brand portal
-8. **Identity, social and safety** (in progress: Q15): accounts, friends and borrowing, moderation, 18+ and a later teen mode
+8. **Identity, social and safety** (in progress: Q16): accounts, friends and borrowing, moderation, 18+ and a later teen mode
 9. Data and analytics: retention metrics for the Phase 2 go/no-go, the later trend-data product
 10. Platform and infrastructure: web to native, services, scaling and cost
