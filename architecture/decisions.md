@@ -39,7 +39,7 @@
 | D27 | Economy | A simple, Covet-style economy with fixed numbers: items at real price in coins, a fixed prize table per star, fixed packs. The starting table is locked; all values are live settings |
 | D28 | Commerce | Brands onboarded by hand through an internal admin tool at launch. Self-serve brand portal later, at Store size |
 | D29 | Commerce | Every Buy button goes through our own redirect link (click logging, affiliate tag where available) |
-| D30 | Commerce | Sponsored challenges: each entrant gets one free one-wear loan of a sponsored item; keep it for coins afterwards |
+| D30 | Commerce | Sponsored challenges: each entrant gets one free one-wear loan of a sponsored item (player's choice); keep it for coins afterwards. No 5-star prize |
 
 ---
 
@@ -285,7 +285,8 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 - **Why:** maximum entries for the brand, no paywall for free players (D26), and the coin economy stays intact.
 - **Brand data:** the **keep rate** (players who spent coins to keep the item after trying it) is a strong desire signal for brand reports.
 - **What it means for the build:** a closet item has a type (owned or loan). A loan is tied to one challenge and expires when submissions close.
-- **Open:** does the player choose which sponsored item to borrow, or does the brand pick one hero item? Do 5-star looks win the item?
+- **The player chooses** which sponsored item to borrow. The brand report includes which items were borrowed most, alongside the keep rate.
+- **No 5-star prize:** the loaned item is never won.
 
 ---
 
@@ -300,7 +301,7 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 
 | # | Question | Options | Recommendation |
 |---|---|---|---|
-| Q14 | Sponsored loan details (D30) | Player chooses which item to borrow vs brand picks a hero item; 5-star looks win the item or not | Player chooses; 5-star prize only if the PM wants it |
+| Q15 | How do players sign up? | A: account first. B: play the guided first challenge as a guest, create an account on submitting ("Save your look and get your results"). C: guest play indefinitely | B; sign in with Apple, Google or an email link (no passwords); self-declared date-of-birth age gate for 18+ |
 | — | Daily challenge from launch, or start lighter in Phase 2? | Daily from launch, or 3 a week + weekly | Daily from launch (assumed in D12) |
 
 ## Areas still to cover
@@ -311,7 +312,7 @@ Key connection: wears consumed per week (≈ entries × items per look) set coin
 4. ~~Challenge lifecycle~~
 5. ~~Voting and ranking~~
 6. ~~Economy~~ (game numbers; ledger and payments are covered under platform)
-7. **Commerce** (in progress: Q14): Shop the look, affiliate attribution, sponsored challenges, brand portal
-8. Identity, social and safety: accounts, friends and borrowing, moderation, 18+ and a later teen mode
+7. ~~Commerce~~: Shop the look, affiliate attribution, sponsored challenges, brand portal
+8. **Identity, social and safety** (in progress: Q15): accounts, friends and borrowing, moderation, 18+ and a later teen mode
 9. Data and analytics: retention metrics for the Phase 2 go/no-go, the later trend-data product
 10. Platform and infrastructure: web to native, services, scaling and cost
