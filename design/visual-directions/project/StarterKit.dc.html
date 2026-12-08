@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First launch: starter kit and first-week gifts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500;1,6..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#8e2a5a}a:hover{color:#5e1a3b}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #fffafa; color: #1f2b24; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: flex; align-items: center; padding: 6px 8px 0">
+    <a href="Welcome.dc.html" aria-label="Back to vibe pick" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1f2b24"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 20px 12px">
+    <h1 style="margin: 0; font-family: 'Bodoni Moda', Didot, serif; font-style: italic; font-weight: 700; font-size: 30px; line-height: 1.1">Your starter <span style="color: {{sage}}">kit</span></h1>
+    <p style="margin: 0; font-size: 14px; color: #4a524d">Romantic vibe · 8 pieces, 12 wears each</p>
+  </div>
+
+  <div style="margin: 0 16px 12px; padding: 12px 14px; border-radius: 16px; background: #f7e3e1; display: flex; align-items: center; gap: 12px">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9a7a2a" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5h4.5a2 2 0 0 1 0 4H10a2 2 0 0 0 0 4h5"/></svg>
+    <span style="display: flex; flex-direction: column"><b style="font-size: 17px; font-weight: 600">150 coins</b><span style="font-size: 12px; color: #4a3f41">Spend them on today's Rack</span></span>
+  </div>
+
+  <ul style="list-style: none; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 8px; padding: 0 16px">
+    <sc-for list="{{kit}}" as="p" hint-placeholder-count="8">
+      <li style="display: flex; flex-direction: column; gap: 4px">
+        <span style="position: relative; height: 72px; border-radius: 14px; background: {{p.bg}}; display: flex; align-items: center; justify-content: center; color: {{p.fg}}">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="{{p.icon}}"/></svg>
+          <span style="position: absolute; left: 4px; top: 4px; height: 16px; padding: 0 5px; border-radius: 999px; background: #ffffff; font-size: 9px; font-weight: 600; line-height: 16px; color: {{p.tagFg}}">{{p.tag}}</span>
+        </span>
+        <span style="font-size: 11px; font-weight: 500; line-height: 1.25">{{p.name}}</span>
+      </li>
+    </sc-for>
+  </ul>
+
+  <h2 style="margin: 18px 20px 8px; font-size: 16px; font-weight: 600">Your first week</h2>
+  <ol style="list-style: none; margin: 0; padding: 0 16px; display: flex; flex-direction: column; gap: 6px">
+    <sc-for list="{{week}}" as="d" hint-placeholder-count="3">
+      <li style="display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 14px; background: {{d.bg}}; border: {{d.border}}">
+        <span style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; background: {{d.chipBg}}; color: {{d.chipFg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05"><span style="font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em">Day</span><span style="font-size: 17px; font-weight: 600">{{d.day}}</span></span>
+        <span style="display: flex; flex-direction: column; flex-grow: 1; min-width: 0"><b style="font-size: 14px; font-weight: 600">{{d.title}}</b><span style="font-size: 12px; color: #5c6660">{{d.sub}}</span></span>
+        <sc-if value="{{d.done}}" hint-placeholder-val="{{ false }}">
+          <span style="font-size: 12px; font-weight: 600; color: #3f5a46; display: flex; align-items: center; gap: 3px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Yours</span>
+        </sc-if>
+        <sc-if value="{{d.later}}" hint-placeholder-val="{{ true }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5c6660" stroke-width="1.6" aria-label="Locked until then"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        </sc-if>
+      </li>
+    </sc-for>
+  </ol>
+  <p style="margin: 6px 20px 0; font-size: 12px; color: #5c6660">Open the app on day 3 and day 7 to collect. Miss a day? It waits for you.</p>
+
+  <div style="flex-grow: 1"></div>
+  <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 20px 22px">
+    <a href="Styling.dc.html" style="height: 52px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-size: 15px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">Start my first look</a>
+    <p style="margin: 0; font-size: 12px; color: #5c6660; text-align: center">A guided challenge. Free to enter, no Tags needed.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8e2a5a","options":["#8e2a5a","#6b3a7a","#a8476a"]},"sage":{"editor":"color","default":"#5e7a62","options":["#5e7a62","#7d9479","#3f5a46"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sage = this.props.sage ?? '#5e7a62';
+    const top = 'M8 3l-5 3 2 4 3-1v12h8V9l3 1 2-4-5-3c0 2-2 3-4 3S8 5 8 3z';
+    const pants = 'M7 3h10l1 18h-4l-2-11-2 11H6z';
+    const dress = 'M9 3h6l-1 5 5 13H5l5-13z';
+    const shoe = 'M3 15c3 0 5-2 6-5l3 2c2 1 5 2 9 2v4H3z';
+    const bag = 'M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2';
+    const ess = { tag: 'Essential', bg: '#efe6dc', fg: '#85684d', tagFg: '#5a4e42' };
+    const rom = { tag: 'Romantic', bg: '#f7e3e1', fg: '#9a5a62', tagFg: '#7a3f48' };
+    const kit = [
+      { ...ess, name: 'White tee', icon: top },
+      { ...ess, name: 'Blue jeans', icon: pants },
+      { ...ess, name: 'White sneakers', icon: shoe },
+      { ...ess, name: 'Everyday tote', icon: bag },
+      { ...rom, name: 'Floral midi dress', icon: dress },
+      { ...rom, name: 'Ruffle blouse', icon: top },
+      { ...rom, name: 'Cardigan', icon: top },
+      { ...rom, name: 'Ballet flats', icon: shoe }
+    ];
+    const week = [
+      { day: 1, title: 'Starter kit + 150 coins', sub: 'Today', done: true, later: false, bg: '#e2e9de', border: '1px solid #e2e9de', chipBg: sage, chipFg: '#ffffff' },
+      { day: 3, title: 'A bonus trend piece', sub: 'Picked to match your vibe', done: false, later: true, bg: '#ffffff', border: '1px solid #e6eae3', chipBg: '#f7e3e1', chipFg: '#1f2b24' },
+      { day: 7, title: 'New-stylist exclusive', sub: 'Only for your first week', done: false, later: true, bg: '#ffffff', border: '1px solid #e6eae3', chipBg: '#f7e3e1', chipFg: '#1f2b24' }
+    ];
+    return { accent: this.props.accent ?? '#8e2a5a', sage, kit, week };
+  }
+}
+</script>
+</body>
+</html>

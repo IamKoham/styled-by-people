@@ -1,1 +1,389 @@
-{"v": 3, "createdOnFiles": {"v": 1, "at": "2026-12-07T18:00:00Z"}, "title": "Stylette: Visual Directions", "launch": {"view": "canvas"}, "pages": [], "boards": {"Main.dc.html": {"x": 0, "y": 0, "w": 390, "h": 844, "title": "A · Editorial"}, "Pop.dc.html": {"x": 470, "y": 0, "w": 390, "h": 844, "title": "B · Playful pop"}, "Shop.dc.html": {"x": 940, "y": 0, "w": 390, "h": 844, "title": "C · Clean shop"}, "Cherry.dc.html": {"x": 0, "y": 1300, "w": 390, "h": 844, "title": "D · Cherry & blush"}, "Cobalt.dc.html": {"x": 470, "y": 1300, "w": 390, "h": 844, "title": "E · Cobalt & butter"}, "Sage.dc.html": {"x": 940, "y": 1300, "w": 390, "h": 844, "title": "F · Sage & tangerine"}, "Mix.dc.html": {"x": 0, "y": 2600, "w": 390, "h": 844, "title": "G · Vote (chosen)"}, "Challenges.dc.html": {"x": 0, "y": 3900, "w": 390, "h": 844, "title": "Challenges"}, "Styling.dc.html": {"x": 470, "y": 3900, "w": 390, "h": 844, "title": "Styling", "is_interactive": true}, "Results.dc.html": {"x": 940, "y": 3900, "w": 390, "h": 844, "title": "Results (opens from a look)"}, "Rack.dc.html": {"x": 1410, "y": 3900, "w": 390, "h": 844, "title": "Today's Rack"}, "StylingFilter.dc.html": {"x": 1880, "y": 3900, "w": 390, "h": 844, "title": "Styling · Filter", "is_interactive": true}, "Profile.dc.html": {"x": 2750, "y": 3900, "w": 390, "h": 844, "title": "Profile · My looks", "is_interactive": true}, "Notifications.dc.html": {"x": 0, "y": 5200, "w": 390, "h": 844, "title": "Notifications"}, "Store.dc.html": {"x": 470, "y": 5200, "w": 390, "h": 844, "title": "Store (in-app purchases)"}, "ShortTags.dc.html": {"x": 1340, "y": 5200, "w": 390, "h": 844, "title": "Trigger · Not enough Tags"}, "ShortCoins.dc.html": {"x": 1810, "y": 5200, "w": 390, "h": 844, "title": "Trigger · Not enough coins"}, "StyleGuide.dc.html": {"x": 0, "y": 6500, "w": 1280, "h": 2800, "title": "Style guide", "expand": "fill"}}, "order": ["Main.dc.html", "Pop.dc.html", "Shop.dc.html", "Cherry.dc.html", "Cobalt.dc.html", "Sage.dc.html", "Mix.dc.html", "Challenges.dc.html", "Styling.dc.html", "Results.dc.html", "Rack.dc.html", "StylingFilter.dc.html", "Profile.dc.html", "Notifications.dc.html", "Store.dc.html", "ShortTags.dc.html", "ShortCoins.dc.html", "StyleGuide.dc.html"], "notes": {"t": {"x": 0, "y": -300, "text": "Round 1 · ruled out", "kind": "title1", "maxW": 1330}, "n": {"x": 1410, "y": 0, "w": 300, "text": "Same screen, same content, three looks. Avatar art is a placeholder: its style is a separate decision (layered AI vs illustrated). Pick one, or mix parts, and the rest of the screens follow it.", "size": "m", "fill": "orange"}, "t2": {"x": 0, "y": 1000, "text": "Round 2 · Look-first vote screen", "kind": "title1", "maxW": 1330}, "n2": {"x": 1410, "y": 1300, "w": 300, "text": "Looks take ~75% of the screen. Brief shrinks to one line, currencies sit in the corner, nav is icon-only. Tap a look to pick it. Each direction pairs a soft ground with one pop colour and a fashion serif.", "size": "m", "fill": "pink"}, "t3": {"x": 0, "y": 2300, "text": "Round 3 · The mix", "kind": "title1", "maxW": 1330}, "n3": {"x": 470, "y": 2600, "w": 300, "text": "F's full-screen looks in blush, with sage headings and berry only for actions. No red in headings. This is the house style.", "size": "m", "fill": "pink"}, "t4": {"x": 0, "y": 3600, "text": "Round 4 · The other screens", "kind": "title1", "maxW": 3140}, "n4": {"x": 2350, "y": 3900, "w": 320, "text": "Nav: Challenges (star), Rack (hanger), Vote (A|B cards), Profile. My looks lives inside Profile as a grid with stars; tap a look to open its results. Categories scroll sideways; search + Filter handle ~300 items per category. [BRAND] marks where the brand name goes.", "size": "m", "fill": "pink"}, "t5": {"x": 0, "y": 4900, "text": "Round 5 · Notifications and store", "kind": "title1", "maxW": 2200}, "n5": {"x": 940, "y": 5200, "w": 320, "text": "Bell (with unread count) and the Tags/coins pill sit top right on Challenges: the bell opens Notifications, the pill opens the Store. Urgency stays honest: real deadlines only, no fake timers. Store never sells anything that affects votes. [AMOUNT]/[PRICE] = packs not yet priced.", "size": "m", "fill": "pink"}, "t6": {"x": 0, "y": 6200, "text": "Style guide", "kind": "title1", "maxW": 1280}}, "designSystems": []}
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-07T18:00:00Z"
+ },
+ "title": "Stylette: Visual Directions",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [
+  {
+   "id": "page-1",
+   "name": "Page 1"
+  },
+  {
+   "id": "page-l2gd8w",
+   "name": "End-to-end flow"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "A · Editorial"
+  },
+  "Pop.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "B · Playful pop"
+  },
+  "Shop.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "C · Clean shop"
+  },
+  "Cherry.dc.html": {
+   "x": 0,
+   "y": 1300,
+   "w": 390,
+   "h": 844,
+   "title": "D · Cherry & blush"
+  },
+  "Cobalt.dc.html": {
+   "x": 470,
+   "y": 1300,
+   "w": 390,
+   "h": 844,
+   "title": "E · Cobalt & butter"
+  },
+  "Sage.dc.html": {
+   "x": 940,
+   "y": 1300,
+   "w": 390,
+   "h": 844,
+   "title": "F · Sage & tangerine"
+  },
+  "Mix.dc.html": {
+   "x": 0,
+   "y": 2600,
+   "w": 390,
+   "h": 844,
+   "title": "G · Vote (chosen)"
+  },
+  "Challenges.dc.html": {
+   "x": 0,
+   "y": 3900,
+   "w": 390,
+   "h": 844,
+   "title": "Challenges"
+  },
+  "Styling.dc.html": {
+   "x": 470,
+   "y": 3900,
+   "w": 390,
+   "h": 844,
+   "title": "Styling",
+   "is_interactive": true
+  },
+  "Results.dc.html": {
+   "x": 940,
+   "y": 3900,
+   "w": 390,
+   "h": 844,
+   "title": "Results (opens from a look)"
+  },
+  "Rack.dc.html": {
+   "x": 1410,
+   "y": 3900,
+   "w": 390,
+   "h": 844,
+   "title": "Today's Rack"
+  },
+  "StylingFilter.dc.html": {
+   "x": 1880,
+   "y": 3900,
+   "w": 390,
+   "h": 844,
+   "title": "Styling · Filter",
+   "is_interactive": true
+  },
+  "Profile.dc.html": {
+   "x": 2750,
+   "y": 3900,
+   "w": 390,
+   "h": 844,
+   "title": "Profile · My looks",
+   "is_interactive": true
+  },
+  "Notifications.dc.html": {
+   "x": 0,
+   "y": 5200,
+   "w": 390,
+   "h": 844,
+   "title": "Notifications"
+  },
+  "Store.dc.html": {
+   "x": 470,
+   "y": 5200,
+   "w": 390,
+   "h": 844,
+   "title": "Store (in-app purchases)"
+  },
+  "ShortTags.dc.html": {
+   "x": 1340,
+   "y": 5200,
+   "w": 390,
+   "h": 844,
+   "title": "Trigger · Not enough Tags"
+  },
+  "ShortCoins.dc.html": {
+   "x": 1810,
+   "y": 5200,
+   "w": 390,
+   "h": 844,
+   "title": "Trigger · Not enough coins"
+  },
+  "StyleGuide.dc.html": {
+   "x": 0,
+   "y": 6500,
+   "w": 1280,
+   "h": 2800,
+   "title": "Style guide",
+   "expand": "fill"
+  },
+  "AgeCheck.dc.html": {
+   "x": 0,
+   "y": 9800,
+   "w": 390,
+   "h": 844,
+   "title": "Age check"
+  },
+  "Under18.dc.html": {
+   "x": 470,
+   "y": 9800,
+   "w": 390,
+   "h": 844,
+   "title": "Under 18"
+  },
+  "Welcome.dc.html": {
+   "x": 940,
+   "y": 9800,
+   "w": 390,
+   "h": 844,
+   "title": "Welcome · pick your vibe",
+   "is_interactive": true
+  },
+  "SaveProgress.dc.html": {
+   "x": 1880,
+   "y": 9800,
+   "w": 390,
+   "h": 844,
+   "title": "Guest · save your progress"
+  },
+  "StarterKit.dc.html": {
+   "x": 1410,
+   "y": 9800,
+   "w": 390,
+   "h": 844,
+   "title": "Starter kit · first week"
+  },
+  "Flow.dc.html": {
+   "x": 880,
+   "y": 0,
+   "w": 1440,
+   "h": 4928,
+   "title": "End-to-end flow",
+   "page": "page-l2gd8w",
+   "is_interactive": true
+  },
+  "ChallengeDetail.dc.html": {
+   "x": 0,
+   "y": 11100,
+   "w": 390,
+   "h": 844,
+   "title": "Challenge detail"
+  },
+  "ReviewEnter.dc.html": {
+   "x": 470,
+   "y": 11100,
+   "w": 390,
+   "h": 844,
+   "title": "Review & enter"
+  },
+  "VoteReveal.dc.html": {
+   "x": 940,
+   "y": 11100,
+   "w": 390,
+   "h": 844,
+   "title": "Vote reveal"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Pop.dc.html",
+  "Shop.dc.html",
+  "Cherry.dc.html",
+  "Cobalt.dc.html",
+  "Sage.dc.html",
+  "Mix.dc.html",
+  "Challenges.dc.html",
+  "Styling.dc.html",
+  "Results.dc.html",
+  "Rack.dc.html",
+  "StylingFilter.dc.html",
+  "Profile.dc.html",
+  "Notifications.dc.html",
+  "Store.dc.html",
+  "ShortTags.dc.html",
+  "ShortCoins.dc.html",
+  "StyleGuide.dc.html",
+  "AgeCheck.dc.html",
+  "Under18.dc.html",
+  "Welcome.dc.html",
+  "StarterKit.dc.html",
+  "SaveProgress.dc.html",
+  "ChallengeDetail.dc.html",
+  "ReviewEnter.dc.html",
+  "VoteReveal.dc.html",
+  "Flow.dc.html"
+ ],
+ "notes": {
+  "t": {
+   "x": 0,
+   "y": -300,
+   "text": "Round 1 · ruled out",
+   "kind": "title1",
+   "maxW": 1330,
+   "w": 240
+  },
+  "n": {
+   "x": 1410,
+   "y": 0,
+   "w": 300,
+   "text": "Same screen, same content, three looks. Avatar art is a placeholder: its style is a separate decision (layered AI vs illustrated). Pick one, or mix parts, and the rest of the screens follow it.",
+   "size": 24,
+   "fill": "orange"
+  },
+  "t2": {
+   "x": 0,
+   "y": 1000,
+   "text": "Round 2 · Look-first vote screen",
+   "kind": "title1",
+   "maxW": 1330,
+   "w": 240
+  },
+  "n2": {
+   "x": 1410,
+   "y": 1300,
+   "w": 300,
+   "text": "Looks take ~75% of the screen. Brief shrinks to one line, currencies sit in the corner, nav is icon-only. Tap a look to pick it. Each direction pairs a soft ground with one pop colour and a fashion serif.",
+   "size": 24,
+   "fill": "pink"
+  },
+  "t3": {
+   "x": 0,
+   "y": 2300,
+   "text": "Round 3 · The mix",
+   "kind": "title1",
+   "maxW": 1330,
+   "w": 240
+  },
+  "n3": {
+   "x": 470,
+   "y": 2600,
+   "w": 300,
+   "text": "F's full-screen looks in blush, with sage headings and berry only for actions. No red in headings. This is the house style.",
+   "size": 24,
+   "fill": "pink"
+  },
+  "t4": {
+   "x": 0,
+   "y": 3600,
+   "text": "Round 4 · The other screens",
+   "kind": "title1",
+   "maxW": 3140,
+   "w": 240
+  },
+  "n4": {
+   "x": 2350,
+   "y": 3900,
+   "w": 320,
+   "text": "Nav: Challenges (star), Rack (hanger), Vote (A|B cards), Profile. My looks lives inside Profile as a grid with stars; tap a look to open its results. Categories scroll sideways; search + Filter handle ~300 items per category. [BRAND] marks where the brand name goes.",
+   "size": 24,
+   "fill": "pink"
+  },
+  "t5": {
+   "x": 0,
+   "y": 4900,
+   "text": "Round 5 · Notifications and store",
+   "kind": "title1",
+   "maxW": 2200,
+   "w": 240
+  },
+  "n5": {
+   "x": 940,
+   "y": 5200,
+   "w": 320,
+   "text": "Bell (with unread count) and the Tags/coins pill sit top right on Challenges: the bell opens Notifications, the pill opens the Store. Urgency stays honest: real deadlines only, no fake timers. Store never sells anything that affects votes. [AMOUNT]/[PRICE] = packs not yet priced.",
+   "size": 24,
+   "fill": "pink"
+  },
+  "t6": {
+   "x": 0,
+   "y": 6200,
+   "text": "Style guide",
+   "kind": "title1",
+   "maxW": 1280,
+   "w": 240
+  },
+  "t7": {
+   "x": 0,
+   "y": 9500,
+   "text": "Round 6 · First launch and account",
+   "kind": "title1",
+   "maxW": 2670,
+   "w": 240
+  },
+  "n7": {
+   "x": 2350,
+   "y": 9800,
+   "w": 320,
+   "text": "Flow: age check → (under 18: stop) → welcome: stylist name + pick a vibe → starter kit (4 essentials + 4 vibe pieces, 150 coins) with first-week gifts on day 3 and 7 → guided first challenge, free, doable with essentials alone. Sign-in is Apple, Google or email only; TikTok/Instagram are 'connect' chips in Profile. The save-progress sheet shows later: after a first result, before a real-money purchase, or from Profile. Apple/Google buttons need their official logos when built.",
+   "size": 24,
+   "fill": "pink"
+  },
+  "t8": {
+   "kind": "title1",
+   "maxW": 1730,
+   "text": "Round 7 · Core loop gaps",
+   "w": 240,
+   "x": 0,
+   "y": 10800
+  },
+  "n8": {
+   "fill": "pink",
+   "size": 24,
+   "text": "Challenges → Challenge detail → Styling → Review & enter; Vote → Vote reveal → next pair. Tags are only spent on Enter. Crowd split shows only after you vote, and how you vote never changes your own stars. Vote reveal has an 'outcome' tweak: agrees / differs. Prize ladder 5/10/15/25/40 coins is a placeholder for the live setting.",
+   "w": 320,
+   "x": 1410,
+   "y": 11100
+  }
+ },
+ "designSystems": [],
+ "attachments": {},
+ "noteOrder": [
+  "t",
+  "n",
+  "t2",
+  "n2",
+  "t3",
+  "n3",
+  "t4",
+  "n4",
+  "t5",
+  "n5",
+  "t6",
+  "t7",
+  "n7",
+  "t8",
+  "n8"
+ ]
+}

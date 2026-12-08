@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guest: save your progress</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500;1,6..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#8e2a5a}a:hover{color:#5e1a3b}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #8a8587; color: #1f2b24; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4; display: flex; flex-direction: column; overflow: hidden">
+  <a href="Profile.dc.html" aria-label="Close" style="height: 300px; flex-shrink: 0; display: block"></a>
+
+  <div role="dialog" aria-label="Keep your looks safe" style="flex-grow: 1; background: #fffafa; border-radius: 24px 24px 0 0; display: flex; flex-direction: column; padding: 8px 20px 0">
+    <span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #dcd3d4; margin-bottom: 16px"></span>
+    <span style="width: 52px; height: 52px; border-radius: 50%; background: #e2e9de; color: {{sage}}; display: flex; align-items: center; justify-content: center; margin-bottom: 10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span>
+    <h1 style="margin: 0; font-family: 'Bodoni Moda', Didot, serif; font-style: italic; font-weight: 700; font-size: 26px; line-height: 1.15">Keep your looks <span style="color: {{sage}}">safe</span></h1>
+    <p style="margin: 6px 0 0; font-size: 14px; color: #4a524d">You're playing as a guest. If you switch phones or clear your browser, your looks, coins and closet are lost.</p>
+
+    <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 18px">
+      <button style="height: 50px; border-radius: 999px; border: 0; background: #1f2b24; color: #fffafa; font-size: 15px; font-weight: 600">Continue with Apple</button>
+      <button style="height: 50px; border-radius: 999px; border: 1.5px solid #1f2b24; background: #ffffff; color: #1f2b24; font-size: 15px; font-weight: 600">Continue with Google</button>
+      <button style="height: 50px; border-radius: 999px; border: 1.5px solid #1f2b24; background: #ffffff; color: #1f2b24; font-size: 15px; font-weight: 600">Email me a sign-in link</button>
+    </div>
+    <p style="margin: 10px 0 0; font-size: 12px; color: #5c6660; text-align: center">Everything you've done so far moves with you.</p>
+
+    <div style="flex-grow: 1"></div>
+    <a href="Profile.dc.html" style="align-self: center; min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 600">Not now, keep playing as a guest</a>
+    <p style="margin: 0 0 18px; font-size: 11px; color: #5c6660; text-align: center">You can save your progress later from Profile.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sage":{"editor":"color","default":"#5e7a62","options":["#5e7a62","#7d9479","#3f5a46"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { sage: this.props.sage ?? '#5e7a62' };
+  }
+}
+</script>
+</body>
+</html>

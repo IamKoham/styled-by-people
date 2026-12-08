@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Review and enter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500;1,6..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#8e2a5a}a:hover{color:#5e1a3b}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #fffafa; color: #1f2b24; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 6px; padding: 8px 12px 6px">
+    <a href="Styling.dc.html" aria-label="Back to styling" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1f2b24"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <div style="display: flex; flex-direction: column">
+      <h1 style="margin: 0; font-family: 'Bodoni Moda', Didot, serif; font-style: italic; font-weight: 700; font-size: 24px; line-height: 1.15">Ready to <span style="color: {{sage}}">enter</span>?</h1>
+      <span style="font-size: 12px; color: #5c6660">First job interview · closes in 18h</span>
+    </div>
+  </div>
+
+  <div style="position: relative; height: 300px; flex-shrink: 0; margin: 4px 12px 0; border-radius: 20px; background: #f7e3e1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #9a5a62; font-size: 12px">
+    <svg width="64" height="107" viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="0.9" aria-hidden="true"><circle cx="12" cy="4" r="3"/><path d="M9 8h6l-1 6 4 24H6l4-24z"/></svg>
+    Your look on Maya
+    <span style="position: absolute; top: 12px; left: 12px; background: #ffffff; border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #1f2b24"><b style="font-weight: 600">$58</b> of $65</span>
+    <span style="position: absolute; left: 12px; bottom: 12px; background: #ffffff; border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #1f2b24">Voters see this, not your name</span>
+  </div>
+
+  <ul aria-label="Brief checks" style="list-style: none; margin: 0; padding: 12px 16px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+    <sc-for list="{{checks}}" as="c" hint-placeholder-count="3">
+      <li style="height: 36px; border-radius: 12px; background: #e2e9de; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 600; color: #2f4436"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>{{c}}</li>
+    </sc-for>
+  </ul>
+
+  <h2 style="margin: 14px 20px 6px; font-size: 15px; font-weight: 600">In this look</h2>
+  <ul style="list-style: none; margin: 0; padding: 0 16px; display: flex; flex-direction: column; gap: 6px">
+    <sc-for list="{{pieces}}" as="p" hint-placeholder-count="2">
+      <li style="display: flex; align-items: center; gap: 12px; padding: 6px 10px 6px 6px; border-radius: 14px; border: 1px solid #e6eae3; background: #ffffff">
+        <span style="width: 48px; height: 48px; flex-shrink: 0; border-radius: 10px; background: {{p.bg}}; color: {{p.fg}}; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="{{p.icon}}"/></svg></span>
+        <span style="display: flex; flex-direction: column; flex-grow: 1; min-width: 0"><span style="font-size: 11px; font-weight: 600; color: #5c6660; letter-spacing: 0.03em">[BRAND]</span><b style="font-size: 14px; font-weight: 600">{{p.name}}</b></span>
+        <span style="display: flex; flex-direction: column; align-items: flex-end; font-size: 12px; color: #5c6660"><b style="color: #1f2b24; font-weight: 600">{{p.price}}</b>{{p.wears}}</span>
+      </li>
+    </sc-for>
+  </ul>
+  <p style="margin: 8px 20px 0; font-size: 12px; color: #5c6660">Entering uses 1 wear of each piece. You can't change the look once it's in.</p>
+
+  <div style="flex-grow: 1"></div>
+  <div style="display: flex; flex-direction: column; gap: 6px; padding: 10px 16px 18px; border-top: 1px solid #e6eae3">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <span style="display: flex; flex-direction: column; font-size: 12px; color: #5c6660"><b style="color: #1f2b24; font-size: 14px; font-weight: 600">18 → 13 Tags</b>Voting opens when it closes</span>
+      <a href="Profile.dc.html" style="margin-left: auto; height: 50px; padding: 0 22px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-size: 15px; font-weight: 600; text-decoration: none; display: flex; align-items: center">Enter · 5 Tags</a>
+    </div>
+    <a href="Styling.dc.html" style="align-self: center; min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 600">Keep styling</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8e2a5a","options":["#8e2a5a","#6b3a7a","#a8476a"]},"sage":{"editor":"color","default":"#5e7a62","options":["#5e7a62","#7d9479","#3f5a46"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const top = 'M8 3l-5 3 2 4 3-1v12h8V9l3 1 2-4-5-3c0 2-2 3-4 3S8 5 8 3z';
+    const shoe = 'M3 15c3 0 5-2 6-5l3 2c2 1 5 2 9 2v4H3z';
+    return {
+      accent: this.props.accent ?? '#8e2a5a',
+      sage: this.props.sage ?? '#5e7a62',
+      checks: ['Under $65', 'Workwear', 'Shoes'],
+      pieces: [
+        { name: 'Silk shell blouse', price: '$34', wears: '4 wears left after', icon: top, bg: '#efe6dc', fg: '#85684d' },
+        { name: 'Block-heel pumps', price: '$24', wears: '11 wears left after', icon: shoe, bg: '#e2e9de', fg: '#5e7262' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
