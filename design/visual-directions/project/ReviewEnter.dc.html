@@ -23,22 +23,22 @@ a{color:#8e2a5a}a:hover{color:#5e1a3b}
     </div>
   </div>
 
-  <div style="position: relative; height: 300px; flex-shrink: 0; margin: 4px 12px 0; border-radius: 20px; background: #f7e3e1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #9a5a62; font-size: 12px">
-    <svg width="64" height="107" viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="0.9" aria-hidden="true"><circle cx="12" cy="4" r="3"/><path d="M9 8h6l-1 6 4 24H6l4-24z"/></svg>
+  <div style="position: relative; height: 244px; flex-shrink: 0; margin: 4px 12px 0; border-radius: 20px; background: #f7e3e1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #9a5a62; font-size: 12px">
+    <svg width="54" height="90" viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="0.9" aria-hidden="true"><circle cx="12" cy="4" r="3"/><path d="M9 8h6l-1 6 4 24H6l4-24z"/></svg>
     Your look on Maya
     <span style="position: absolute; top: 12px; left: 12px; background: #ffffff; border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #1f2b24"><b style="font-weight: 600">$58</b> of $65</span>
     <span style="position: absolute; left: 12px; bottom: 12px; background: #ffffff; border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #1f2b24">Voters see this, not your name</span>
   </div>
 
-  <ul aria-label="Brief checks" style="list-style: none; margin: 0; padding: 12px 16px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
-    <sc-for list="{{checks}}" as="c" hint-placeholder-count="3">
-      <li style="height: 36px; border-radius: 12px; background: #e2e9de; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 600; color: #2f4436"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>{{c}}</li>
+  <ul aria-label="Brief checks" style="list-style: none; margin: 0; padding: 12px 16px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+    <sc-for list="{{checks}}" as="c" hint-placeholder-count="4">
+      <li style="height: 34px; border-radius: 12px; background: #e2e9de; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 600; color: #2f4436"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>{{c}}</li>
     </sc-for>
   </ul>
 
   <h2 style="margin: 14px 20px 6px; font-size: 15px; font-weight: 600">In this look</h2>
   <ul style="list-style: none; margin: 0; padding: 0 16px; display: flex; flex-direction: column; gap: 6px">
-    <sc-for list="{{pieces}}" as="p" hint-placeholder-count="2">
+    <sc-for list="{{pieces}}" as="p" hint-placeholder-count="3">
       <li style="display: flex; align-items: center; gap: 12px; padding: 6px 10px 6px 6px; border-radius: 14px; border: 1px solid #e6eae3; background: #ffffff">
         <span style="width: 48px; height: 48px; flex-shrink: 0; border-radius: 10px; background: {{p.bg}}; color: {{p.fg}}; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="{{p.icon}}"/></svg></span>
         <span style="display: flex; flex-direction: column; flex-grow: 1; min-width: 0"><span style="font-size: 11px; font-weight: 600; color: #5c6660; letter-spacing: 0.03em">[BRAND]</span><b style="font-size: 14px; font-weight: 600">{{p.name}}</b></span>
@@ -66,10 +66,11 @@ class Component extends DCLogic {
     return {
       accent: this.props.accent ?? '#8e2a5a',
       sage: this.props.sage ?? '#5e7a62',
-      checks: ['Under $65', 'Workwear', 'Shoes'],
+      checks: ['Under $65', 'Workwear', 'Shoes', 'Has the [BRAND] belt'],
       pieces: [
         { name: 'Silk shell blouse', price: '$34', wears: '4 wears left after', icon: top, bg: '#efe6dc', fg: '#85684d' },
-        { name: 'Block-heel pumps', price: '$24', wears: '11 wears left after', icon: shoe, bg: '#e2e9de', fg: '#5e7262' }
+        { name: 'Block-heel pumps', price: '$24', wears: '11 wears left after', icon: shoe, bg: '#e2e9de', fg: '#5e7262' },
+        { name: 'Camel wrap belt', price: 'Loan', wears: 'Free for this brief', icon: 'M3 10h18v4H3zM10 9h4v6h-4z', bg: '#f7e3e1', fg: '#9a5a62' }
       ]
     };
   }

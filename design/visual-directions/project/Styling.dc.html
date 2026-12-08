@@ -35,6 +35,20 @@ button{cursor:pointer}
     <button aria-label="Undo" style="position: absolute; right: 12px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #ffffff; color: #1f2b24; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
   </div>
 
+
+  <sc-if value="{{needBelt}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; align-items: center; gap: 10px; margin: 10px 12px 0; padding: 6px 6px 6px 12px; border-radius: 14px; border: 1.5px solid {{sage}}; background: #ffffff; flex-shrink: 0">
+      <span style="display: flex; flex-direction: column; flex-grow: 1; min-width: 0"><span style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; color: #3f5a46">MUST INCLUDE</span><span style="font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">[BRAND] camel wrap belt</span></span>
+      <button onClick="{{addBelt}}" style="flex-shrink: 0; height: 40px; padding: 0 14px; border-radius: 999px; border: 0; background: {{accent}}; color: #ffffff; font-size: 13px; font-weight: 600">Borrow &amp; add</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{hasBelt}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; align-items: center; gap: 8px; margin: 10px 12px 0; padding: 0 6px 0 12px; height: 40px; border-radius: 14px; background: #e2e9de; flex-shrink: 0; font-size: 13px; color: #2f4436">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+      <span style="flex-grow: 1"><b style="font-weight: 600">[BRAND] belt added</b> · free loan</span>
+      <button onClick="{{removeBelt}}" style="min-height: 40px; padding: 0 10px; border: 0; background: none; color: #1f2b24; font-size: 13px; font-weight: 600; text-decoration: underline">Remove</button>
+    </div>
+  </sc-if>
   <div role="tablist" aria-label="Categories" style="display: flex; gap: 6px; padding: 10px 0 0 12px; overflow: hidden; white-space: nowrap; flex-shrink: 0">
     <sc-for list="{{cats}}" as="c" hint-placeholder-count="6">
       <button role="tab" aria-selected="{{c.on}}" onClick="{{c.pick}}" style="flex-shrink: 0; height: 36px; padding: 0 13px; border-radius: 999px; border: {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-size: 13px; font-weight: {{c.fw}}">{{c.name}}</button>
@@ -71,14 +85,15 @@ button{cursor:pointer}
   </div>
 
   <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px 18px; border-top: 1px solid #e6eae3; flex-shrink: 0">
-    <span style="display: flex; flex-direction: column; font-size: 12px; color: #5c6660"><b style="color: #1f2b24; font-size: 14px; font-weight: 600">2 items · $58</b>You have 18 Tags</span>
-    <a href="ReviewEnter.dc.html" style="margin-left: auto; height: 50px; padding: 0 22px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-size: 15px; font-weight: 600; text-decoration: none; display: flex; align-items: center">Enter · 5 Tags</a>
+    <span style="display: flex; flex-direction: column; font-size: 12px; color: #5c6660"><b style="color: #1f2b24; font-size: 14px; font-weight: 600">{{summary}}</b>{{hint}}</span>
+    <sc-if value="{{hasBelt}}" hint-placeholder-val="{{ false }}"><a href="ReviewEnter.dc.html" style="margin-left: auto; height: 50px; padding: 0 22px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-size: 15px; font-weight: 600; text-decoration: none; display: flex; align-items: center">Enter · 5 Tags</a></sc-if>
+    <sc-if value="{{needBelt}}" hint-placeholder-val="{{ true }}"><button disabled style="margin-left: auto; height: 50px; padding: 0 22px; border-radius: 999px; border: 0; background: #e6eae3; color: #4a524d; font-size: 15px; font-weight: 600; cursor: not-allowed">Enter · 5 Tags</button></sc-if>
   </div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8e2a5a","options":["#8e2a5a","#6b3a7a","#a8476a"]},"sage":{"editor":"color","default":"#5e7a62","options":["#5e7a62","#7d9479","#3f5a46"]},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { picked: 't3', cat: 'Tops' }; }
+  constructor(props) { super(props); this.state = { picked: 't3', cat: 'Tops', belt: false }; }
   renderVals() {
     const accent = this.props.accent ?? '#8e2a5a';
     const catNames = ['Tops', 'Bottoms', 'Dresses', 'Coats & jackets', 'Shoes', 'Bags', 'Jewellery', 'Accessories'];
@@ -98,7 +113,14 @@ class Component extends DCLogic {
       const on = this.state.picked === x.id;
       return { ...x, on, label: 'Try ' + x.name, ring: on ? '2px solid ' + accent : '2px solid transparent', pick: () => this.setState({ picked: x.id }) };
     });
-    return { accent, sage: this.props.sage ?? '#5e7a62', cats, items, catLower: this.state.cat.toLowerCase() };
+    const belt = this.state.belt;
+    return {
+      accent, sage: this.props.sage ?? '#5e7a62', cats, items, catLower: this.state.cat.toLowerCase(),
+      hasBelt: belt, needBelt: !belt,
+      addBelt: () => this.setState({ belt: true }), removeBelt: () => this.setState({ belt: false }),
+      summary: belt ? '3 items · $58' : '2 items · $58',
+      hint: belt ? 'You have 18 Tags' : 'Add the belt to enter'
+    };
   }
 }
 </script>

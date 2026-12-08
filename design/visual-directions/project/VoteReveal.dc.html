@@ -32,8 +32,7 @@ a{color:#8e2a5a}a:hover{color:#5e1a3b}
           <span style="position: absolute; top: 84px; left: 50%; transform: translateX(-50%); background: {{accent}}; color: #ffffff; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 600; white-space: nowrap">Your pick</span>
         </sc-if>
         <span style="position: absolute; left: 10px; right: 10px; bottom: 10px; background: #ffffff; border-radius: 14px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; color: #1f2b24">
-          <span style="display: flex; align-items: baseline; justify-content: space-between"><b style="font-family: 'Bodoni Moda', Didot, serif; font-style: italic; font-size: 16px">{{l.letter}}</b><span style="font-size: 20px; font-weight: 600">{{l.pct}}</span></span>
-          <span aria-hidden="true" style="height: 6px; border-radius: 3px; background: #e6eae3; display: block; overflow: hidden"><span style="display: block; height: 6px; width: {{l.pct}}; background: {{l.bar}}"></span></span>
+          <span style="display: flex; align-items: center; justify-content: space-between"><b style="font-family: 'Bodoni Moda', Didot, serif; font-style: italic; font-size: 16px">{{l.letter}}</b><span role="img" aria-label="{{l.starLabel}}" style="display: flex; gap: 2px"><sc-for list="{{l.stars}}" as="s" hint-placeholder-count="5"><svg width="15" height="15" viewBox="0 0 24 24" fill="{{s.fill}}" stroke="{{accent}}" stroke-width="2" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></sc-for></span></span>
           <span style="font-size: 11px; color: #5c6660">{{l.price}}</span>
         </span>
       </div>
@@ -68,14 +67,14 @@ class Component extends DCLogic {
   renderVals() {
     const accent = this.props.accent ?? '#8e2a5a';
     const agrees = (this.props.outcome ?? 'agrees') === 'agrees';
-    const split = agrees ? [64, 36] : [41, 59];
+    const rating = agrees ? [4, 2] : [2, 4];
     const looks = [
       { letter: 'A', price: '$58 · 3 pieces', bg: '#f7e3e1', fg: '#9a5a62' },
       { letter: 'B', price: '$62 · 4 pieces', bg: '#e2e9de', fg: '#5e7262' }
     ].map((l, i) => {
       const mine = i === 0;
-      const lead = split[i] > split[1 - i];
-      return { ...l, mine, pct: split[i] + '%', bar: lead ? '#1f2b24' : '#9aa39c', ring: mine ? 'inset 0 0 0 3px ' + accent : 'none' };
+      const n = rating[i];
+      return { ...l, mine, starLabel: n + ' of 5 stars so far', stars: [1, 2, 3, 4, 5].map((k) => ({ fill: k <= n ? accent : 'none' })), ring: mine ? 'inset 0 0 0 3px ' + accent : 'none' };
     });
     return {
       accent, looks,

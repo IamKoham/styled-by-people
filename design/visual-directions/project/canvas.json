@@ -199,7 +199,8 @@
    "y": 11100,
    "w": 390,
    "h": 844,
-   "title": "Challenge detail"
+   "title": "Challenge detail",
+   "is_interactive": true
   },
   "ReviewEnter.dc.html": {
    "x": 470,
@@ -361,7 +362,7 @@
   "n8": {
    "fill": "pink",
    "size": 24,
-   "text": "Challenges → Challenge detail → Styling → Review & enter; Vote → Vote reveal → next pair. Tags are only spent on Enter. Crowd split shows only after you vote, and how you vote never changes your own stars. Vote reveal has an 'outcome' tweak: agrees / differs. Prize ladder 5/10/15/25/40 coins is a placeholder for the live setting.",
+   "text": "Challenges → Challenge detail → Styling → Review & enter; Vote → Vote reveal → next pair. Tags are only spent on Enter. Vote reveal shows each look's stars so far (no percentages), only after you vote, and how you vote never changes your own stars. Vote reveal has an 'outcome' tweak: agrees / differs. Prize ladder 5/10/15/25/40 coins is a placeholder for the live setting. Challenge detail has a 'condition' tweak for must-include briefs: a specific item (free loan), any piece from a brand, a colour, or none. Review & enter checks it.",
    "w": 320,
    "x": 1410,
    "y": 11100
