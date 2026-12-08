@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Profile and my looks</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500;1,6..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#8e2a5a}a:hover{color:#5e1a3b}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #fffafa; color: #1f2b24; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 8px 0 16px">
+    <div style="display: flex; gap: 10px; font-size: 12px; font-weight: 600; color: #5c6660">
+      <span style="display: flex; align-items: center; gap: 3px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>18 Tags</span>
+      <span style="display: flex; align-items: center; gap: 3px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5h4.5a2 2 0 0 1 0 4H10a2 2 0 0 0 0 4h5"/></svg>175 coins</span>
+    </div>
+    <a href="#" aria-label="Account settings" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1f2b24"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2l.4 2.6h4l.4-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg></a>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 14px; padding: 2px 16px 12px">
+    <div style="width: 64px; height: 64px; flex-shrink: 0; border-radius: 50%; background: #e2e9de; color: {{sage}}; display: flex; align-items: center; justify-content: center; font-family: 'Bodoni Moda', Didot, serif; font-style: italic; font-weight: 700; font-size: 28px">S</div>
+    <div style="display: flex; flex-direction: column; min-width: 0">
+      <h1 style="margin: 0; font-family: 'Bodoni Moda', Didot, serif; font-style: italic; font-weight: 700; font-size: 24px; line-height: 1.15">Stylist <span style="color: {{sage}}">4821</span></h1>
+      <span style="font-size: 12px; color: #5c6660">Rising stylist · Season 1</span>
+      <a href="#" style="font-size: 12px; font-weight: 600; margin-top: 2px">Edit profile</a>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 12px 12px">
+    <div style="background: #f7e3e1; border-radius: 14px; padding: 8px 10px; display: flex; flex-direction: column"><span style="font-size: 17px; font-weight: 600">31 ★</span><span style="font-size: 11px; color: #5c4a4d">This season</span></div>
+    <div style="background: #e2e9de; border-radius: 14px; padding: 8px 10px; display: flex; flex-direction: column"><span style="font-size: 17px; font-weight: 600">9</span><span style="font-size: 11px; color: #4a5650">Looks entered</span></div>
+    <div style="background: #efe6dc; border-radius: 14px; padding: 8px 10px; display: flex; flex-direction: column"><span style="font-size: 17px; font-weight: 600">#214</span><span style="font-size: 11px; color: #5a4e42">Leaderboard</span></div>
+  </div>
+
+  <div role="tablist" aria-label="Profile sections" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid #e6eae3">
+    <button role="tab" aria-selected="true" style="height: 44px; border: 0; border-bottom: 2px solid #1f2b24; background: none; color: #1f2b24; font-weight: 600; font-size: 14px">My looks</button>
+    <button role="tab" aria-selected="false" style="height: 44px; border: 0; border-bottom: 2px solid transparent; background: none; color: #5c6660; font-size: 14px">Closet</button>
+    <button role="tab" aria-selected="false" style="height: 44px; border: 0; border-bottom: 2px solid transparent; background: none; color: #5c6660; font-size: 14px">Saved</button>
+  </div>
+
+  <div style="display: flex; gap: 6px; padding: 10px 12px 10px">
+    <sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+      <button aria-pressed="{{f.on}}" onClick="{{f.pick}}" style="height: 32px; padding: 0 12px; border-radius: 999px; border: {{f.border}}; background: {{f.bg}}; color: {{f.fg}}; font-size: 13px; font-weight: {{f.fw}}">{{f.label}}</button>
+    </sc-for>
+  </div>
+
+  <div style="flex-grow: 1; min-height: 0; overflow: hidden; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 6px; padding: 0 12px; align-content: start">
+    <sc-for list="{{looks}}" as="lk" hint-placeholder-count="9">
+      <a href="{{lk.href}}" aria-label="{{lk.aria}}" style="display: flex; flex-direction: column; gap: 4px; color: #1f2b24; text-decoration: none">
+        <span style="position: relative; height: 150px; border-radius: 14px; background: {{lk.bg}}; display: flex; align-items: center; justify-content: center; color: {{lk.fg}}">
+          <svg width="30" height="50" viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><circle cx="12" cy="4" r="3"/><path d="M9 8h6l-1 6 4 24H6l4-24z"/></svg>
+          <span style="position: absolute; left: 6px; right: 6px; bottom: 6px; height: 22px; border-radius: 999px; background: #ffffff; display: flex; align-items: center; justify-content: center; gap: 1px; font-size: 10px; font-weight: 600; color: {{lk.chipFg}}">
+            <sc-if value="{{lk.scored}}" hint-placeholder-val="{{ true }}">
+              <sc-for list="{{lk.stars}}" as="s" hint-placeholder-count="5"><svg width="10" height="10" viewBox="0 0 24 24" fill="{{s.fill}}" stroke="{{accent}}" stroke-width="2" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></sc-for>
+            </sc-if>
+            <sc-if value="{{lk.unscored}}" hint-placeholder-val="{{ false }}">{{lk.status}}</sc-if>
+          </span>
+        </span>
+        <span style="font-size: 11px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lk.name}}</span>
+      </a>
+    </sc-for>
+  </div>
+
+  <nav style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #e6eae3; background: #fffafa; padding: 4px 0 12px" aria-label="Main">
+    <a href="Challenges.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; color: #5c6660; font-size: 10.5px; font-weight: 500; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Challenges</a>
+    <a href="Rack.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; color: #5c6660; font-size: 10.5px; font-weight: 500; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 6a2 2 0 1 1 2-2c0 1-2 1.5-2 3v1M12 8l-9 7h18z"/></svg>Rack</a>
+    <a href="Mix.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; color: #5c6660; font-size: 10.5px; font-weight: 500; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="8" height="14" rx="2"/><rect x="13" y="5" width="8" height="14" rx="2"/></svg>Vote</a>
+    <a href="#" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; color: {{accent}}; font-size: 10.5px; font-weight: 600; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8e2a5a","options":["#8e2a5a","#6b3a7a","#a8476a"]},"sage":{"editor":"color","default":"#5e7a62","options":["#5e7a62","#7d9479","#3f5a46"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { filter: 'all' }; }
+  renderVals() {
+    const accent = this.props.accent ?? '#8e2a5a';
+    const tints = [['#f7e3e1', '#9a5a62'], ['#e2e9de', '#5e7262'], ['#efe6dc', '#85684d']];
+    const raw = [
+      { name: 'Desert festival', status: 'Voting · 2d left', kind: 'voting' },
+      { name: 'Coffee date', status: 'Voting opens Sat', kind: 'voting' },
+      { name: 'First job interview', stars: 4, kind: 'results', href: 'Results.dc.html' },
+      { name: 'Gala night', stars: 5, kind: 'results' },
+      { name: 'Brunch, no plans', stars: 3, kind: 'results' },
+      { name: 'Rainy commute', status: 'No votes', kind: 'results' },
+      { name: 'Date night under $100', stars: 4, kind: 'results' },
+      { name: 'Weekend market', stars: 2, kind: 'results' },
+      { name: 'Office party', stars: 3, kind: 'results' }
+    ];
+    const f = this.state.filter;
+    const looks = raw.filter((x) => f === 'all' || x.kind === f).map((x, i) => {
+      const scored = typeof x.stars === 'number';
+      return {
+        ...x, scored, unscored: !scored, href: x.href || '#',
+        bg: tints[i % 3][0], fg: tints[i % 3][1],
+        chipFg: x.kind === 'voting' ? '#3f5a46' : '#5c6660',
+        aria: x.name + ', ' + (scored ? x.stars + ' of 5 stars' : x.status),
+        stars: [1, 2, 3, 4, 5].map((n) => ({ fill: scored && n <= x.stars ? accent : 'none' }))
+      };
+    });
+    const filters = [['all', 'All 9'], ['results', 'Results'], ['voting', 'In voting']].map(([k, label]) => {
+      const on = f === k;
+      return { label, on, bg: on ? '#1f2b24' : '#ffffff', fg: on ? '#fffafa' : '#1f2b24', border: on ? '1px solid #1f2b24' : '1px solid #dfe6db', fw: on ? '600' : '400', pick: () => this.setState({ filter: k }) };
+    });
+    return { accent, sage: this.props.sage ?? '#5e7a62', looks, filters };
+  }
+}
+</script>
+</body>
+</html>

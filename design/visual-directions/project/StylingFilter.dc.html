@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Filter items</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500;1,6..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#8e2a5a}a:hover{color:#5e1a3b}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #8a8587; color: #1f2b24; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4; display: flex; flex-direction: column; overflow: hidden">
+  <a href="Styling.dc.html" aria-label="Close filters" style="height: 80px; flex-shrink: 0; display: block"></a>
+
+  <div role="dialog" aria-label="Filter tops" style="flex-grow: 1; background: #fffafa; border-radius: 24px 24px 0 0; display: flex; flex-direction: column; padding: 8px 16px 0">
+    <span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #dcd3d4; margin-bottom: 10px"></span>
+    <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px">
+      <h1 style="margin: 0; font-family: 'Bodoni Moda', Didot, serif; font-style: italic; font-weight: 700; font-size: 24px">Filter <span style="color: {{sage}}">tops</span></h1>
+      <a href="#" style="font-size: 13px; font-weight: 600">Clear all</a>
+    </div>
+
+    <h2 style="margin: 8px 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5c6660">Sort by</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px">
+      <button aria-pressed="true" style="height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #1f2b24; background: #1f2b24; color: #fffafa; font-size: 13px; font-weight: 600">Newest</button>
+      <button aria-pressed="false" style="height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #dfe6db; background: #ffffff; color: #1f2b24; font-size: 13px">Price: low to high</button>
+      <button aria-pressed="false" style="height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #dfe6db; background: #ffffff; color: #1f2b24; font-size: 13px">Most styled</button>
+    </div>
+
+    <h2 style="margin: 16px 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5c6660">Price</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px">
+      <button aria-pressed="true" style="height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #1f2b24; background: #1f2b24; color: #fffafa; font-size: 13px; font-weight: 600">Within budget</button>
+      <button aria-pressed="false" style="height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #dfe6db; background: #ffffff; color: #1f2b24; font-size: 13px">Under $25</button>
+      <button aria-pressed="false" style="height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #dfe6db; background: #ffffff; color: #1f2b24; font-size: 13px">$25–50</button>
+      <button aria-pressed="false" style="height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #dfe6db; background: #ffffff; color: #1f2b24; font-size: 13px">$50+</button>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 8px">
+      <h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5c6660">Brand</h2>
+      <a href="#" style="font-size: 12px; font-weight: 600">All 48 brands</a>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px">
+      <button aria-pressed="false" style="height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #dfe6db; background: #ffffff; color: #1f2b24; font-size: 12px; letter-spacing: 0.06em">[BRAND] <span style="color: #5c6660">64</span></button>
+      <button aria-pressed="false" style="height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #dfe6db; background: #ffffff; color: #1f2b24; font-size: 12px; letter-spacing: 0.06em">[BRAND] <span style="color: #5c6660">51</span></button>
+      <button aria-pressed="false" style="height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #dfe6db; background: #ffffff; color: #1f2b24; font-size: 12px; letter-spacing: 0.06em">[BRAND] <span style="color: #5c6660">37</span></button>
+      <button aria-pressed="false" style="height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #dfe6db; background: #ffffff; color: #1f2b24; font-size: 12px; letter-spacing: 0.06em">[BRAND] <span style="color: #5c6660">29</span></button>
+      <button aria-pressed="false" style="height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #dfe6db; background: #ffffff; color: #1f2b24; font-size: 12px; letter-spacing: 0.06em">[BRAND] <span style="color: #5c6660">22</span></button>
+    </div>
+
+    <h2 style="margin: 16px 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5c6660">Colour</h2>
+    <div style="display: flex; gap: 8px">
+      <button aria-label="Black" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid #dfe6db; background: #1f1f1f; padding: 0"></button>
+      <button aria-label="White" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid #dfe6db; background: #ffffff; padding: 0"></button>
+      <button aria-label="Navy, selected" aria-pressed="true" style="width: 32px; height: 32px; border-radius: 50%; border: 2px solid #fffafa; box-shadow: 0 0 0 2px {{accent}}; background: #23304f; padding: 0"></button>
+      <button aria-label="Beige" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid #dfe6db; background: #d9c6a8; padding: 0"></button>
+      <button aria-label="Brown" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid #dfe6db; background: #7a4e2d; padding: 0"></button>
+      <button aria-label="Pink" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid #dfe6db; background: #e9b4c0; padding: 0"></button>
+      <button aria-label="Green" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid #dfe6db; background: #6f8f6a; padding: 0"></button>
+      <button aria-label="Print" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid #dfe6db; background: repeating-linear-gradient(45deg, #f2d7d3 0 4px, #8aa38c 4px 8px); padding: 0"></button>
+    </div>
+
+    <h2 style="margin: 16px 0 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5c6660">Show only</h2>
+    <sc-for list="{{toggles}}" as="t" hint-placeholder-count="3">
+      <button role="switch" aria-checked="{{t.on}}" onClick="{{t.flip}}" style="display: flex; align-items: center; gap: 10px; min-height: 46px; border: 0; border-bottom: 1px solid #eef1ec; background: none; padding: 0; text-align: left; color: #1f2b24">
+        <span style="display: flex; flex-direction: column"><span style="font-size: 14px">{{t.label}}</span><span style="font-size: 11px; color: #5c6660">{{t.note}}</span></span>
+        <span style="margin-left: auto; width: 42px; height: 24px; border-radius: 12px; background: {{t.track}}; position: relative; flex-shrink: 0"><span style="position: absolute; top: 3px; left: {{t.knob}}; width: 18px; height: 18px; border-radius: 50%; background: #ffffff"></span></span>
+      </button>
+    </sc-for>
+
+    <div style="flex-grow: 1"></div>
+    <a href="Styling.dc.html" style="margin: 10px 0 18px; height: 50px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-size: 15px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">Show 42 tops</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8e2a5a","options":["#8e2a5a","#6b3a7a","#a8476a"]},"sage":{"editor":"color","default":"#5e7a62","options":["#5e7a62","#7d9479","#3f5a46"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { owned: false, theme: true, size: true }; }
+  renderVals() {
+    const sage = this.props.sage ?? '#5e7a62';
+    const defs = [
+      { key: 'owned', label: 'In my closet', note: 'Items you own with wears left' },
+      { key: 'theme', label: 'Workwear theme items', note: 'This challenge needs 1' },
+      { key: 'size', label: "Made in Maya's size", note: 'Petite sizes from the brand' }
+    ];
+    const toggles = defs.map((d) => {
+      const on = this.state[d.key];
+      return { ...d, on, track: on ? sage : '#d6dbd3', knob: on ? '21px' : '3px', flip: () => this.setState({ [d.key]: !on }) };
+    });
+    return { accent: this.props.accent ?? '#8e2a5a', sage, toggles };
+  }
+}
+</script>
+</body>
+</html>

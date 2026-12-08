@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notifications</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500;1,6..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#8e2a5a}a:hover{color:#5e1a3b}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #fffafa; color: #1f2b24; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 4px; padding: 8px 16px 4px 12px">
+    <a href="Challenges.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1f2b24"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <h1 style="margin: 0; font-family: 'Bodoni Moda', Didot, serif; font-style: italic; font-weight: 700; font-size: 24px">What's <span style="color: {{sage}}">new</span></h1>
+    <a href="#" style="margin-left: auto; font-size: 13px; font-weight: 600">Mark all read</a>
+  </div>
+
+  <h2 style="margin: 10px 16px 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5c6660">Today</h2>
+  <sc-for list="{{today}}" as="n" hint-placeholder-count="3">
+    <div style="display: flex; gap: 12px; padding: 12px 16px; background: {{n.rowBg}}; border-bottom: 1px solid #f0f2ee">
+      <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: {{n.tint}}; color: {{n.ink}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="{{n.icon}}"/></svg></span>
+      <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex-grow: 1">
+        <div style="display: flex; align-items: baseline; gap: 6px"><b style="font-size: 14px; font-weight: 600">{{n.title}}</b><span style="margin-left: auto; font-size: 11px; color: #5c6660; flex-shrink: 0">{{n.time}}</span></div>
+        <span style="font-size: 13px; color: #4a524d">{{n.body}}</span>
+        <a href="{{n.href}}" style="align-self: flex-start; margin-top: 6px; height: 34px; padding: 0 14px; border-radius: 999px; background: {{n.btnBg}}; color: {{n.btnFg}}; border: 1px solid {{n.btnBorder}}; font-size: 13px; font-weight: 600; text-decoration: none; display: flex; align-items: center">{{n.action}}</a>
+      </div>
+    </div>
+  </sc-for>
+
+  <h2 style="margin: 14px 16px 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5c6660">Earlier</h2>
+  <sc-for list="{{earlier}}" as="n" hint-placeholder-count="4">
+    <a href="#" style="display: flex; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #f0f2ee; color: #1f2b24; text-decoration: none">
+      <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: {{n.tint}}; color: {{n.ink}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="{{n.icon}}"/></svg></span>
+      <span style="display: flex; flex-direction: column; gap: 1px; min-width: 0; flex-grow: 1">
+        <span style="display: flex; align-items: baseline; gap: 6px"><b style="font-size: 14px; font-weight: 600">{{n.title}}</b><span style="margin-left: auto; font-size: 11px; color: #5c6660; flex-shrink: 0">{{n.time}}</span></span>
+        <span style="font-size: 13px; color: #4a524d">{{n.body}}</span>
+      </span>
+    </a>
+  </sc-for>
+
+  <div style="flex-grow: 1"></div>
+  <a href="#" style="display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; margin-bottom: 14px; font-size: 13px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Choose which notifications you get</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8e2a5a","options":["#8e2a5a","#6b3a7a","#a8476a"]},"sage":{"editor":"color","default":"#5e7a62","options":["#5e7a62","#7d9479","#3f5a46"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#8e2a5a';
+    const sage = this.props.sage ?? '#5e7a62';
+    const I = {
+      gift: 'M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8S9 3 7 4.5 9 8 12 8zm0 0s3-5 5-3.5S15 8 12 8z',
+      star: 'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z',
+      clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
+      cards: 'M3 5h8v14H3zM13 5h8v14h-8z',
+      flag: 'M5 21V4h11l-2 4 2 4H5',
+      hanger: 'M12 6a2 2 0 1 1 2-2c0 1-2 1.5-2 3v1M12 8l-9 7h18z',
+      tag: 'M3 12V4h8l10 10-8 8L3 12z'
+    };
+    const primary = { btnBg: accent, btnFg: '#ffffff', btnBorder: accent };
+    const quiet = { btnBg: '#ffffff', btnFg: '#1f2b24', btnBorder: '#1f2b24' };
+    return {
+      sage,
+      today: [
+        { title: 'Your daily gift is here', body: '4 Tags are waiting for you.', time: '8:00', icon: I.gift, tint: '#e2e9de', ink: sage, rowBg: '#fbf3f3', action: 'Claim 4 Tags', href: 'Challenges.dc.html', ...primary },
+        { title: 'Results are in', body: 'First job interview: you got 4 stars and 25 coins.', time: '7:02', icon: I.star, tint: '#f7e3e1', ink: accent, rowBg: '#fbf3f3', action: 'See your stars', href: 'Results.dc.html', ...quiet },
+        { title: 'Graduation day ends tonight', body: 'The season challenge closes in 6 hours. Your look is half done.', time: '6:00', icon: I.clock, tint: '#efe6dc', ink: '#7a5a3a', rowBg: '#fffafa', action: 'Finish my look', href: 'Styling.dc.html', ...quiet }
+      ],
+      earlier: [
+        { title: 'Voting is open', body: 'Desert festival needs votes. Every 3 votes earns 2 Tags.', time: 'Sat', icon: I.cards, tint: '#e2e9de', ink: sage },
+        { title: 'One episode to go', body: "Finish Maya's first year for 100 coins and an exclusive piece.", time: 'Fri', icon: I.flag, tint: '#f7e3e1', ink: accent },
+        { title: 'New on the rack', body: '30 new pieces to try on, free.', time: 'Thu', icon: I.hanger, tint: '#efe6dc', ink: '#7a5a3a' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
