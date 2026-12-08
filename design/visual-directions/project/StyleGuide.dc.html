@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stylette style guide</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500;1,6..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#8e2a5a}a:hover{color:#5e1a3b}
+button,input{font:inherit}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="background: #fffafa; color: #1f2b24; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.5; padding: 56px 24px 80px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+
+  <header style="display: flex; flex-direction: column; gap: 10px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #5c6660">Stylette · Style guide · v1 · Dec 2026</span>
+    <h1 style="margin: 0; font-family: 'Bodoni Moda', Didot, serif; font-style: italic; font-weight: 700; font-size: 56px; line-height: 1.05">Fashion first, <span style="color: #5e7a62">game</span> second.</h1>
+    <p style="margin: 0; max-width: 62ch; font-size: 16px; color: #4a524d">The rules behind every screen: a blush ground, a fashion serif, sage for the story and berry only for what you tap. The looks always get the most space.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; margin-top: 12px">
+      <div style="background: #f7e3e1; border-radius: 18px; padding: 16px 18px"><b style="font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 18px">Looks first</b><p style="margin: 4px 0 0; font-size: 13px; color: #4a3f41">Outfits fill the screen. Briefs, currencies and controls stay small and quiet.</p></div>
+      <div style="background: #e2e9de; border-radius: 18px; padding: 16px 18px"><b style="font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 18px">Fashion, not tech</b><p style="margin: 4px 0 0; font-size: 13px; color: #3f4a44">Pinterest and Instagram, not a dashboard. Soft grounds, editorial type, rounded photos.</p></div>
+      <div style="background: #efe6dc; border-radius: 18px; padding: 16px 18px"><b style="font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 18px">One pop colour</b><p style="margin: 4px 0 0; font-size: 13px; color: #4a4038">Berry marks actions only. No red anywhere: it reads as an error.</p></div>
+      <div style="background: #ffffff; border: 1px solid #e6eae3; border-radius: 18px; padding: 16px 18px"><b style="font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 18px">Honest game</b><p style="margin: 4px 0 0; font-size: 13px; color: #4a524d">Free routes shown before paid ones. Real deadlines only. Nothing for sale changes a vote.</p></div>
+    </div>
+  </header>
+
+  <section style="display: flex; flex-direction: column; gap: 16px">
+    <h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 700; font-size: 32px">Colour</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 12px">
+      <sc-for list="{{colors}}" as="c" hint-placeholder-count="11">
+        <div style="border: 1px solid #ece6e6; border-radius: 16px; overflow: hidden; background: #ffffff">
+          <div style="height: 72px; background: {{c.hex}}; border-bottom: 1px solid #ece6e6"></div>
+          <div style="padding: 10px 12px; display: flex; flex-direction: column; gap: 1px">
+            <div style="display: flex; justify-content: space-between; gap: 8px"><b style="font-size: 14px; font-weight: 600">{{c.name}}</b><code style="font-size: 12px; color: #5c6660">{{c.hex}}</code></div>
+            <span style="font-size: 12px; color: #4a524d">{{c.role}}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; font-size: 13px">
+      <div style="background: #ffffff; border: 1px solid #e6eae3; border-radius: 16px; padding: 14px 16px"><b style="font-weight: 600">Contrast on the blush ground</b><p style="margin: 4px 0 0; color: #4a524d">Ink 14.2:1 · Muted 5.8:1 · Berry 7.7:1 · White on berry 8.0:1 · White on sage 4.7:1. All pass for body text.</p></div>
+      <div style="background: #ffffff; border: 1px solid #e6eae3; border-radius: 16px; padding: 14px 16px"><b style="font-weight: 600">Watch these</b><p style="margin: 4px 0 0; color: #4a524d">Sage is 4.6:1 on blush but only 3.8:1 on tinted cards: there, use it for 18 px+ text or icons only. Coin gold is for the coin icon, never text.</p></div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 16px">
+    <h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 700; font-size: 32px">Type</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px">
+      <div style="background: #ffffff; border: 1px solid #e6eae3; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5c6660">Display · Bodoni Moda, italic 700</span>
+        <span style="font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 700; font-size: 26px">Who wore it <span style="color: #5e7a62">better</span> <small style="font-family: Inter, sans-serif; font-style: normal; font-weight: 400; font-size: 12px; color: #5c6660">26 · screen title</small></span>
+        <span style="font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 700; font-size: 20px">First job <span style="color: #5e7a62">interview</span> <small style="font-family: Inter, sans-serif; font-style: normal; font-weight: 400; font-size: 12px; color: #5c6660">20–24 · task title</small></span>
+        <span style="font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 700; font-size: 18px">Shop this <span style="color: #5e7a62">look</span> <small style="font-family: Inter, sans-serif; font-style: normal; font-weight: 400; font-size: 12px; color: #5c6660">16–19 · section, card title</small></span>
+        <p style="margin: 4px 0 0; font-size: 13px; color: #4a524d">One display heading per screen, with one word in sage. Never all caps, never in berry or red.</p>
+      </div>
+      <div style="background: #ffffff; border: 1px solid #e6eae3; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5c6660">Interface · Inter 400 / 500 / 600</span>
+        <span style="font-size: 15px; font-weight: 600">15 · 600 · Button label <small style="font-weight: 400; font-size: 12px; color: #5c6660">Enter · 5 Tags</small></span>
+        <span style="font-size: 14px">14 · 400 · Body and list titles</span>
+        <span style="font-size: 13px; color: #4a524d">13 · 400 · Secondary text and chips</span>
+        <span style="font-size: 12px; color: #5c6660">12 · 400–600 · Meta: prices, times, counts</span>
+        <span style="font-size: 10.5px; font-weight: 500; color: #5c6660">10.5 · 500 · Tab labels</span>
+        <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: #5c6660">[BRAND] · 10 · 600 · TRACKED 0.08EM</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 16px">
+    <h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 700; font-size: 32px">Shape and space</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px">
+      <div style="background: #ffffff; border: 1px solid #e6eae3; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+        <b style="font-weight: 600">Spacing (px)</b>
+        <div style="display: flex; align-items: flex-end; gap: 10px">
+          <sc-for list="{{spaces}}" as="s" hint-placeholder-count="8"><span style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #5c6660"><span style="width: {{s.w}}; height: {{s.w}}; background: #e2e9de; border-radius: 3px"></span>{{s.v}}</span></sc-for>
+        </div>
+        <span style="font-size: 12px; color: #4a524d">Screen edge 12–16 · gaps 6–12 · sections 16–24</span>
+      </div>
+      <div style="background: #ffffff; border: 1px solid #e6eae3; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+        <b style="font-weight: 600">Corners</b>
+        <div style="display: flex; gap: 10px; align-items: flex-end">
+          <span style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #5c6660"><span style="width: 52px; height: 30px; background: #f7e3e1; border-radius: 999px"></span>Pill</span>
+          <span style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #5c6660"><span style="width: 44px; height: 44px; background: #f7e3e1; border-radius: 12px"></span>12 input</span>
+          <span style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #5c6660"><span style="width: 44px; height: 44px; background: #f7e3e1; border-radius: 14px"></span>14 tile</span>
+          <span style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #5c6660"><span style="width: 44px; height: 44px; background: #f7e3e1; border-radius: 18px"></span>18–20 card</span>
+          <span style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #5c6660"><span style="width: 44px; height: 44px; background: #f7e3e1; border-radius: 24px 24px 0 0"></span>24 sheet</span>
+        </div>
+      </div>
+      <div style="background: #ffffff; border: 1px solid #e6eae3; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+        <b style="font-weight: 600">Layout</b>
+        <span style="font-size: 13px; color: #4a524d">Phone frame 390 × 844. Touch targets 44 px minimum. Looks take about three quarters of a vote screen. No shadows: separate with tint and 1 px lines (<code>#e6eae3</code>).</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 16px">
+    <h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 700; font-size: 32px">Components</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 16px">
+
+      <div style="background: #ffffff; border: 1px solid #e6eae3; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+        <b style="font-weight: 600">Buttons</b>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+          <button style="height: 48px; padding: 0 22px; border-radius: 999px; border: 0; background: #8e2a5a; color: #ffffff; font-size: 15px; font-weight: 600">Enter · 5 Tags</button>
+          <button style="height: 48px; padding: 0 20px; border-radius: 999px; border: 1.5px solid #1f2b24; background: #ffffff; color: #1f2b24; font-weight: 600">Share look</button>
+          <button style="height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: #5e7a62; color: #ffffff; font-size: 13px; font-weight: 600">Go vote</button>
+          <a href="#" style="font-size: 13px; font-weight: 600">See current price</a>
+        </div>
+        <span style="font-size: 12px; color: #4a524d">Berry = the one main action. Outline = secondary. Sage = the free route. Text link = small extras. Never two berry buttons side by side.</span>
+      </div>
+
+      <div style="background: #ffffff; border: 1px solid #e6eae3; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+        <b style="font-weight: 600">Chips and filters</b>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+          <span style="height: 34px; padding: 0 13px; border-radius: 999px; background: #1f2b24; color: #fffafa; font-size: 13px; font-weight: 600; display: flex; align-items: center">Tops</span>
+          <span style="height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid #dfe6db; background: #ffffff; font-size: 13px; display: flex; align-items: center">Coats &amp; jackets</span>
+          <span style="height: 26px; padding: 0 10px; border-radius: 999px; background: #e2e9de; font-size: 12px; display: flex; align-items: center; gap: 6px">Within budget ×</span>
+          <span style="height: 40px; padding: 0 12px; border-radius: 12px; background: #1f2b24; color: #fffafa; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px">Filter <span style="min-width: 18px; height: 18px; border-radius: 9px; background: #8e2a5a; color: #fff; font-size: 11px; display: flex; align-items: center; justify-content: center">2</span></span>
+        </div>
+        <span style="font-size: 12px; color: #4a524d">Selected = ink fill. Unselected = white with a line. Active filters = sage tint, removable. Categories scroll sideways.</span>
+      </div>
+
+      <div style="background: #ffffff; border: 1px solid #e6eae3; border-radius: 18px; padding: 18px; display: flex; gap: 16px; align-items: flex-start">
+        <div style="width: 116px; flex-shrink: 0; display: flex; flex-direction: column; gap: 2px">
+          <span style="height: 104px; border-radius: 14px; background: #efe6dc; border: 2px solid #8e2a5a; position: relative; margin-bottom: 3px"><span style="position: absolute; top: 6px; left: 6px; background: #fff; color: #3f5a46; border-radius: 999px; padding: 1px 6px; font-size: 10px; font-weight: 600">Workwear</span></span>
+          <span style="font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: #5c6660">[BRAND]</span>
+          <span style="font-size: 12px; font-weight: 600">Rust mock-neck blouse</span>
+          <span style="font-size: 12px; color: #5c6660">30 coins</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <b style="font-weight: 600">Item card</b>
+          <span style="font-size: 12px; color: #4a524d">Photo, then brand (tracked caps), name, then price in coins or "Owned · 5 wears". Theme tag top left. Selected = 2 px berry ring.</span>
+        </div>
+      </div>
+
+      <div style="background: #ffffff; border: 1px solid #e6eae3; border-radius: 18px; padding: 18px; display: flex; gap: 16px; align-items: flex-start">
+        <span style="width: 116px; height: 150px; flex-shrink: 0; border-radius: 14px; background: #f7e3e1; position: relative"><span style="position: absolute; left: 6px; right: 6px; bottom: 6px; height: 22px; border-radius: 999px; background: #fff; display: flex; align-items: center; justify-content: center; gap: 1px"><sc-for list="{{fourStars}}" as="s" hint-placeholder-count="5"><svg width="10" height="10" viewBox="0 0 24 24" fill="{{s.fill}}" stroke="#8e2a5a" stroke-width="2" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></sc-for></span></span>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <b style="font-weight: 600">Look tile and stars</b>
+          <span style="font-size: 12px; color: #4a524d">Stars are berry outlines, filled for each star earned. Players only ever see stars, never percentages. Unscored looks show a status instead: "Voting · 2d left".</span>
+        </div>
+      </div>
+
+      <div style="background: #ffffff; border: 1px solid #e6eae3; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+        <b style="font-weight: 600">Currency, badges, progress</b>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+          <span style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 4px 0 10px; border-radius: 999px; border: 1px solid #e6eae3; font-size: 12px; font-weight: 600">18 Tags · 150 <span style="width: 24px; height: 24px; border-radius: 50%; background: #8e2a5a; color: #fff; display: flex; align-items: center; justify-content: center">+</span></span>
+          <span style="min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px; background: #8e2a5a; color: #fff; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center">3</span>
+          <span style="display: flex; gap: 3px"><span style="width: 18px; height: 3px; border-radius: 2px; background: #8e2a5a"></span><span style="width: 18px; height: 3px; border-radius: 2px; background: #8e2a5a"></span><span style="width: 18px; height: 3px; border-radius: 2px; background: #dfe6db"></span></span>
+          <span style="width: 42px; height: 24px; border-radius: 12px; background: #5e7a62; position: relative"><span style="position: absolute; top: 3px; left: 21px; width: 18px; height: 18px; border-radius: 50%; background: #fff"></span></span>
+        </div>
+        <span style="font-size: 12px; color: #4a524d">The currency pill opens the store. Count badges and progress use berry. Switches use sage when on.</span>
+      </div>
+
+      <div style="background: #ffffff; border: 1px solid #e6eae3; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+        <b style="font-weight: 600">Tab bar and icons</b>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #e6eae3; padding-top: 6px">
+          <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><span style="display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; color: {{t.col}}; font-weight: {{t.fw}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{t.sw}}" aria-hidden="true"><path d="{{t.icon}}"/></svg>{{t.label}}</span></sc-for>
+        </div>
+        <span style="font-size: 12px; color: #4a524d">Four tabs, always labelled. Line icons on a 24 px grid, 1.6 stroke (2.2 when active, in berry). Hearts mean "like", never "vote".</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 16px">
+    <h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 700; font-size: 32px">Voice</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px">
+      <sc-for list="{{voice}}" as="v" hint-placeholder-count="4">
+        <div style="background: #ffffff; border: 1px solid #e6eae3; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5c6660">{{v.when}}</span>
+          <span style="font-size: 14px"><b style="color: #3f5a46; font-weight: 600">Say</b> {{v.say}}</span>
+          <span style="font-size: 14px; color: #5c6660"><b style="font-weight: 600">Not</b> {{v.not}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <p style="margin: 0; font-size: 13px; color: #4a524d; max-width: 70ch">Short, warm, second person, like a stylist friend. Name the client. Say what something costs and what is free. Body goals, never body labels ("wants to look taller", not "pear shape"). No celebrity, designer or trademarked event names.</p>
+  </section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const star = 'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z';
+    return {
+      colors: [
+        { name: 'Blush ground', hex: '#fffafa', role: 'Page background everywhere' },
+        { name: 'Ink', hex: '#1f2b24', role: 'Text, headings, selected chips' },
+        { name: 'Muted', hex: '#5c6660', role: 'Secondary text, idle icons' },
+        { name: 'Sage', hex: '#5e7a62', role: 'Heading highlight, client, free routes, on-switches' },
+        { name: 'Berry', hex: '#8e2a5a', role: 'Actions only: main button, active tab, stars, badges' },
+        { name: 'Blush tint', hex: '#f7e3e1', role: 'Look and card surface' },
+        { name: 'Sage tint', hex: '#e2e9de', role: 'Look and card surface, active filters' },
+        { name: 'Nude', hex: '#efe6dc', role: 'Look and card surface' },
+        { name: 'Line', hex: '#e6eae3', role: 'Dividers, card borders' },
+        { name: 'Chip line', hex: '#dfe6db', role: 'Unselected chips, inputs' },
+        { name: 'Coin gold', hex: '#9a7a2a', role: 'Coin icon only' }
+      ],
+      spaces: [4, 6, 8, 10, 12, 16, 20, 24].map((v) => ({ v, w: v + 'px' })),
+      fourStars: [1, 2, 3, 4, 5].map((n) => ({ fill: n <= 4 ? '#8e2a5a' : 'none' })),
+      tabs: [
+        { label: 'Challenges', icon: star, col: '#5c6660', fw: '500', sw: '1.6' },
+        { label: 'Rack', icon: 'M12 6a2 2 0 1 1 2-2c0 1-2 1.5-2 3v1M12 8l-9 7h18z', col: '#5c6660', fw: '500', sw: '1.6' },
+        { label: 'Vote', icon: 'M3 5h8v14H3zM13 5h8v14h-8z', col: '#8e2a5a', fw: '600', sw: '2.2' },
+        { label: 'Profile', icon: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c1.5-4 4.5-6 8-6s6.5 2 8 6', col: '#5c6660', fw: '500', sw: '1.6' }
+      ],
+      voice: [
+        { when: 'Short on Tags', say: '"2 more Tags to enter. Your look is saved."', not: '"Insufficient balance."' },
+        { when: 'Results', say: '"Results are in. Voters loved it."', not: '"Challenge #4821 scored 71%."' },
+        { when: 'Deadline', say: '"Graduation day ends tonight."', not: '"HURRY! Only minutes left!!"' },
+        { when: 'Nobody voted', say: '"No votes this time. Your Tags are back."', not: '"Your look failed."' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

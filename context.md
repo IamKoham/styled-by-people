@@ -1,6 +1,6 @@
-# Styled by People: project context
+# Stylette: project context
 
-*Last updated: 21 November 2026. "Styled by People" is a working name.*
+*Last updated: 7 December 2026. The game is named **Stylette** (decided 7 Dec 2026; "Styled by People" was the working name, and the repo and older files still use it).*
 
 ## The idea in one line
 
@@ -202,7 +202,7 @@ Research reports (one folder up):
 3. When voting happens relative to entering (still being discussed)
 4. Next two challenges: festival and quiet luxury, or new ideas
 5. Base model consistency (its face differs slightly from the outfit images)
-6. Final product name
+6. ~~Final product name~~ Decided: **Stylette** (trademark and app-store name check still to do)
 7. Brand strategy and image permissions
 8. Whether linking social accounts for rewards is allowed on each platform
 9. Illustrator test: style, cost per item, number of base bodies
