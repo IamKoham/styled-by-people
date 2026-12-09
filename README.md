@@ -10,7 +10,7 @@ A mid-market styling game: players style real, affordable outfits for real-life 
 |---|---|
 | `main` | This README. Reserved for the product build later |
 | `project-materials` | Concept, research, pitch report, mockup and images |
-| `architecture-decisions` | Decision log (`architecture/decisions.md`) and technical design (`architecture/tech-design.md`) |
+| `architecture-decisions` | Decision log (`architecture/decisions.md`) and technical design (`architecture/tech-design.md`, readable page `architecture/tech-design.html`) |
 
 ## Start here
 

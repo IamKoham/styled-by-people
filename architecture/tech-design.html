@@ -1,0 +1,702 @@
+<title>Styled by People Tech Design</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a reading column with a sticky contents rail on wide screens; decision IDs styled as garment hang tags */
+:root {
+  --bg: #f6f7fa;
+  --surface: #ffffff;
+  --ink: #1b1f2a;
+  --muted: #5a6172;
+  --line: #dde1ea;
+  --accent: #8a2f63;
+  --accent-soft: #f4e6ee;
+  --ok: #2f7a55;
+  --warn: #9a6512;
+  --warn-soft: #fbf1df;
+  --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12141b; --surface: #1a1d26; --ink: #e7e9f0; --muted: #a1a8b8; --line: #2c313e;
+    --accent: #e39bc8; --accent-soft: #33202c; --ok: #7fd1a6; --warn: #e8b766; --warn-soft: #2e2617;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12141b; --surface: #1a1d26; --ink: #e7e9f0; --muted: #a1a8b8; --line: #2c313e;
+  --accent: #e39bc8; --accent-soft: #33202c; --ok: #7fd1a6; --warn: #e8b766; --warn-soft: #2e2617;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; padding-block: 48px 96px; }
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; font-size: 14px; }
+nav.toc p { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: s; }
+nav.toc li { counter-increment: s; }
+nav.toc a { display: flex; gap: 10px; color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
+nav.toc a::before { content: counter(s, decimal-leading-zero); font-family: var(--mono); font-size: 11px; padding-top: 3px; opacity: .7; }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--ink); background: var(--accent-soft); outline: none; }
+main { min-width: 0; display: grid; gap: 64px; }
+header.top { display: grid; gap: 16px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 5vw, 52px); line-height: 1.05; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1.15; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 500; font-size: 19px; margin: 0; }
+p, li { max-width: 68ch; }
+p { margin: 0; }
+.lede { font-size: 18px; color: var(--muted); }
+section { display: grid; gap: 20px; scroll-margin-top: 24px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--muted); }
+.meta b { color: var(--ink); font-weight: 600; }
+ul.clean { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+code, .mono { font-family: var(--mono); font-size: .86em; }
+code { background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+
+/* hang tag for decision IDs */
+.tag { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 11.5px; font-weight: 500; color: var(--accent); border: 1px solid var(--accent); border-radius: 3px 10px 10px 3px; padding: 1px 8px 1px 6px; white-space: nowrap; line-height: 1.5; }
+.tag::before { content: ""; width: 5px; height: 5px; border-radius: 50%; border: 1px solid var(--accent); }
+
+.principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.principle { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 6px; align-content: start; }
+.principle h3 { font-size: 16px; font-weight: 700; }
+.principle p { font-size: 14.5px; color: var(--muted); }
+
+.callout { background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent); border-radius: 10px; padding: 16px 20px; display: grid; gap: 10px; }
+.callout h3 { color: var(--warn); font-size: 16px; font-weight: 700; }
+.callout ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; }
+
+.tablebox { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface)); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td:first-child { white-space: nowrap; }
+tr.group td { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); background: color-mix(in srgb, var(--accent-soft) 60%, var(--surface)); padding-block: 6px; }
+tr.total td { font-weight: 600; }
+
+.diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; }
+.diagram pre.mermaid { margin: 0; display: flex; justify-content: center; min-width: 560px; }
+
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+details + details { margin-top: -8px; }
+summary { cursor: pointer; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; margin-left: auto; font-family: var(--mono); color: var(--muted); }
+details[open] summary::after { content: "–"; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+summary h3 { font-size: 17px; }
+summary span { font-size: 14px; color: var(--muted); }
+details .tablebox { border: 0; border-top: 1px solid var(--line); border-radius: 0 0 10px 10px; }
+details .note { padding: 12px 18px 16px; font-size: 14.5px; color: var(--muted); border-top: 1px solid var(--line); }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: st; }
+.steps li { counter-increment: st; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; max-width: none; }
+.steps li::before { content: counter(st); font-family: var(--mono); font-size: 12px; color: var(--accent); border: 1px solid var(--accent); border-radius: 50%; width: 24px; height: 24px; display: grid; place-items: center; margin-top: 1px; }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; align-content: start; }
+.panel ol, .panel ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 15px; }
+
+.layers { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-family: var(--mono); font-size: 12.5px; }
+.layers span { background: var(--accent-soft); color: var(--ink); padding: 3px 9px; border-radius: 4px; }
+.layers i { color: var(--muted); font-style: normal; }
+
+.milestones { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-left: 2px solid var(--line); }
+.milestones li { position: relative; padding: 0 0 22px 24px; max-width: none; display: grid; gap: 4px; }
+.milestones li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.milestones .mhead { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
+.milestones .mid { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+.milestones p { font-size: 15px; color: var(--muted); }
+.milestones .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.status { font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.status.open { color: var(--warn); background: var(--warn-soft); }
+.status.done { color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+
+footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
+
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 28px 64px; }
+  nav.toc { position: static; }
+  nav.toc ol { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  main { gap: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+</style>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Contents">
+    <p>Contents</p>
+    <ol>
+      <li><a href="#principles">Principles</a></li>
+      <li><a href="#decisions">Decisions</a></li>
+      <li><a href="#system">System</a></li>
+      <li><a href="#data">Data model</a></li>
+      <li><a href="#lifecycle">Challenges</a></li>
+      <li><a href="#voting">Voting</a></li>
+      <li><a href="#economy">Economy</a></li>
+      <li><a href="#art">Art pipeline</a></li>
+      <li><a href="#buy">Buy links</a></li>
+      <li><a href="#identity">Identity</a></li>
+      <li><a href="#analytics">Analytics</a></li>
+      <li><a href="#plan">Build plan</a></li>
+      <li><a href="#costs">Costs</a></li>
+      <li><a href="#risks">Risks</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <header class="top">
+      <p class="eyebrow">Technical design · version 1 · 30 November 2026</p>
+      <h1>Styled by People</h1>
+      <p class="lede">A mid-market styling game where players style real, affordable outfits for real-life briefs, other players vote head-to-head, and every look can be shopped. This page is the system design behind it, built from 35 decisions made in architect and PM sessions.</p>
+      <div class="meta">
+        <span><b>Build:</b> solo founder with AI coding tools</span>
+        <span><b>Phase 2 target:</b> 200 players, mobile web</span>
+        <span><b>Running cost:</b> ~$45–70 a month</span>
+        <span><b>Stack:</b> Expo · Supabase · Cloudflare</span>
+      </div>
+      <div class="callout" role="note">
+        <h3>Still open</h3>
+        <ul>
+          <li><b>P1. Clothing photos and image rights.</b> Where the source photos come from and what permission AI art needs. Settle before milestone M2 reaches players.</li>
+          <li><b>P2. Legal review timing.</b> Proposed: before Phase 2 opens to players.</li>
+          <li><b>P3. Phase 2 dashboard.</b> Metrics to agree. Events are logged from day one either way.</li>
+          <li><b>Daily challenge from launch.</b> Assumed in D12, not yet confirmed.</li>
+        </ul>
+      </div>
+    </header>
+
+    <section id="principles">
+      <p class="eyebrow">01</p>
+      <h2>Design principles</h2>
+      <div class="principles">
+        <div class="principle"><h3>Products first, game on top</h3><p>Every item is a real product record. The game reads from the catalog and never owns the items. <span class="tag">D1</span> <span class="tag">D2</span></p></div>
+        <div class="principle"><h3>Log everything from day one</h3><p>Every try-on, swap, vote, save and Buy click is an event. That data is the long-term business. <span class="tag">D1</span></p></div>
+        <div class="principle"><h3>The server is the source of truth</h3><p>Coins, Tags, closets, looks and votes live on the server, guests included. The app displays them and asks the server to act. <span class="tag">D31</span></p></div>
+        <div class="principle"><h3>Few moving parts</h3><p>One codebase, one backend. Managed services, Postgres functions and scheduled jobs instead of custom servers. <span class="tag">D34</span></p></div>
+        <div class="principle"><h3>Every number is a live setting</h3><p>Prizes, Tag rules, star bands and pack sizes live in the database and can change without an app release. <span class="tag">D22</span> <span class="tag">D27</span></p></div>
+        <div class="principle"><h3>The score stays on the server</h3><p>The app only ever receives stars. The win percentage behind them is never sent. <span class="tag">D22</span></p></div>
+      </div>
+    </section>
+
+    <section id="decisions">
+      <p class="eyebrow">02</p>
+      <h2>Decisions</h2>
+      <p>The product calls that shape the architecture. Each one has an ID used throughout this page.</p>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th>ID</th><th>Decision</th></tr></thead>
+          <tbody>
+            <tr class="group"><td colspan="2">North star and catalog</td></tr>
+            <tr><td><span class="tag">D1</span></td><td>The long-term product is a social commerce platform, with a human styling network as a later option. The game is how we build distribution.</td></tr>
+            <tr><td><span class="tag">D2</span></td><td>Every item is a real product record with a game layer on top, never a game-only asset.</td></tr>
+            <tr><td><span class="tag">D3</span></td><td>No price comparison, multi-retailer listings or stock tracking. One brand and one Buy link per item.</td></tr>
+            <tr><td><span class="tag">D4</span></td><td>Coin cost is locked at listing. The Buy button says "See current price". A weekly automated check hides dead links.</td></tr>
+            <tr><td><span class="tag">D5</span></td><td>Launch at Boutique size (~300 wearable items, ~30 new a week), designed to grow to Store size (~3,000, ~300 a week). No Marketplace.</td></tr>
+            <tr class="group"><td colspan="2">Art, rendering and bodies</td></tr>
+            <tr><td><span class="tag">D6</span></td><td>Avatar art is AI-generated from day one, with automated and human quality checks, in its own pipeline.</td></tr>
+            <tr><td><span class="tag">D7</span></td><td>Layered avatar everywhere: styling, voting, results, sharing and Shop the look. A photoreal render is a possible V2 extra only.</td></tr>
+            <tr><td><span class="tag">D8</span></td><td>Three launch bodies (petite, mid-size, plus), with skin tone, hair and face as free layers. Every image carries a body ID.</td></tr>
+            <tr><td><span class="tag">D9</span></td><td>The AI fits each garment to the base body. No size modelling.</td></tr>
+            <tr><td><span class="tag">D10</span></td><td>A "Styling preview" label on every look, and items are hidden on bodies outside the brand's size range.</td></tr>
+            <tr class="group"><td colspan="2">Challenges and rewards</td></tr>
+            <tr><td><span class="tag">D11</span></td><td>Submissions close before voting opens, so nobody can copy a look they've seen.</td></tr>
+            <tr><td><span class="tag">D12</span></td><td>Staggered calendar: a daily challenge every day, one weekly challenge, 1–2 event challenges a month.</td></tr>
+            <tr><td><span class="tag">D13</span></td><td>Series: linked challenges with one client and one story, in the daily or weekly slot.</td></tr>
+            <tr><td><span class="tag">D14</span></td><td>Every challenge pays rewards. Entering every episode of a series earns a bigger completion bonus.</td></tr>
+            <tr><td><span class="tag">D15</span></td><td>All rewards are in-game: coins, items, Tags, cosmetics, badges.</td></tr>
+            <tr class="group"><td colspan="2">Voting and scoring</td></tr>
+            <tr><td><span class="tag">D16</span></td><td>No Skip. Every pair needs a pick.</td></tr>
+            <tr><td><span class="tag">D17</span></td><td>The system serves one challenge at a time. Players can't browse which one to vote on.</td></tr>
+            <tr><td><span class="tag">D18</span></td><td>No penalty for voting against the crowd. Only mechanical abuse is filtered.</td></tr>
+            <tr><td><span class="tag">D19</span></td><td>Voters never see their own look.</td></tr>
+            <tr><td><span class="tag">D20</span></td><td>Entrants can vote in their own challenge. Drift is measured, not punished.</td></tr>
+            <tr><td><span class="tag">D21</span></td><td>Voting pays Tags only. Tags come from the daily gift, voting, or buying with coins or real money.</td></tr>
+            <tr><td><span class="tag">D22</span></td><td>Share of head-to-heads won maps to stars by fixed bands. The percentage is never shown.</td></tr>
+            <tr><td><span class="tag">D23</span></td><td>1 point to the winner of each head-to-head, 0 to the loser. A look's score is its average. No minimum number of votes.</td></tr>
+            <tr><td><span class="tag">D24</span></td><td>Pairing aims for roughly equal head-to-heads for every look, and never zero.</td></tr>
+            <tr><td><span class="tag">D25</span></td><td>Zero votes: entry Tags refunded, "No votes this time" shown, the look kept, and it still counts for the series bonus.</td></tr>
+            <tr class="group"><td colspan="2">Economy and commerce</td></tr>
+            <tr><td><span class="tag">D26</span></td><td>Free players get just enough to get going. Anything extra means buying. The pressure is gentle, never a wall.</td></tr>
+            <tr><td><span class="tag">D27</span></td><td>A simple fixed economy like Covet's: items at real price in coins, a fixed prize table per star, fixed packs.</td></tr>
+            <tr><td><span class="tag">D28</span></td><td>Brands are added by hand through an internal admin tool. A self-serve brand portal comes at Store size.</td></tr>
+            <tr><td><span class="tag">D29</span></td><td>Every Buy button goes through our own redirect, which logs the click and adds an affiliate tag where one exists.</td></tr>
+            <tr><td><span class="tag">D30</span></td><td>In a sponsored challenge, each entrant borrows one sponsored item of their choice for free, for that challenge only, and can keep it for coins afterwards.</td></tr>
+            <tr class="group"><td colspan="2">Identity and platform</td></tr>
+            <tr><td><span class="tag">D31</span></td><td>Guest play is allowed, and players are told progress is lost on a new device or cleared data. Login is required for borrowing from friends and connecting social accounts.</td></tr>
+            <tr><td><span class="tag">D32</span></td><td>Real-money purchases ask guests to log in, but they can continue as a guest after a warning.</td></tr>
+            <tr><td><span class="tag">D33</span></td><td>Public stylist names and leaderboards at launch. Full public profiles as the game grows.</td></tr>
+            <tr><td><span class="tag">D34</span></td><td>Built by the founder with AI coding tools, for under $100 a month in Phase 2.</td></tr>
+            <tr><td><span class="tag">D35</span></td><td>Stack: Expo, Supabase, Cloudflare (Pages, R2, Workers, DNS, Turnstile), Stripe then RevenueCat, PostHog, Sentry.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="system">
+      <p class="eyebrow">03</p>
+      <h2>System overview</h2>
+      <p>One app, one backend, and Cloudflare at the edges. The art pipeline is a script the founder runs weekly, not a server.</p>
+      <div class="diagram">
+<pre class="mermaid">
+flowchart LR
+  subgraph Client["Expo app: web now, iOS and Android later"]
+    UI[Challenges, Vote, My looks, Today's Rack, Store]
+    ADM[Hidden admin pages]
+  end
+  subgraph CF["Cloudflare"]
+    PAGES[Pages: web hosting]
+    R2[(R2: images)]
+    W[Worker: Buy links and link check]
+    TS[Turnstile: bot check]
+  end
+  subgraph SB["Supabase"]
+    AUTH[Auth: guest to account]
+    DB[(Postgres)]
+    RPC[Game rule functions]
+    CRON[Scheduled jobs]
+    EF[Payment webhooks]
+  end
+  ART[Art pipeline script] --> AI[AI image API]
+  ART --> R2
+  ART --> DB
+  PAGES --> Client
+  UI --> AUTH
+  TS --> AUTH
+  UI --> RPC
+  ADM --> RPC
+  UI --> R2
+  UI -->|Buy| W --> BRAND[Brand site]
+  W --> DB
+  CRON --> RPC --> DB
+  UI --> STRIPE[Stripe now, RevenueCat later] --> EF --> RPC
+</pre>
+      </div>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th>Part</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>Expo app</td><td>The only client. Mobile web in Phase 2 on Cloudflare Pages, App Store and Google Play in Phase 3, from the same code. Includes hidden admin pages.</td></tr>
+            <tr><td>Supabase Auth</td><td>Creates an anonymous account on first launch and upgrades it later by linking Apple, Google or an email link.</td></tr>
+            <tr><td>Supabase Postgres</td><td>All data. Row-level security on every table. The app reads through restricted views and writes only through game rule functions.</td></tr>
+            <tr><td>Game rule functions</td><td>Enter a challenge, cast a vote, claim the daily gift, buy an item, tally results. Each runs as one transaction.</td></tr>
+            <tr><td>Scheduled jobs</td><td>Move challenges through their states, tally results, expire loans, run daily grants.</td></tr>
+            <tr><td>Payment webhooks</td><td>Receive Stripe (and later RevenueCat) payment confirmations and credit wallets.</td></tr>
+            <tr><td>Cloudflare R2</td><td>Every image: product photos, avatar layers, body layers, share cards. No download fees.</td></tr>
+            <tr><td>Cloudflare Worker</td><td>The Buy-link redirect and the weekly dead-link check.</td></tr>
+            <tr><td>Cloudflare Turnstile</td><td>Invisible check that a new web guest is a person, not a bot.</td></tr>
+            <tr><td>PostHog and Sentry</td><td>Product analytics and error tracking.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="data">
+      <p class="eyebrow">04</p>
+      <h2>Data model</h2>
+      <p>About 25 Postgres tables in six groups. Open a group to see its tables and key columns.</p>
+
+      <details>
+        <summary><h3>Catalog</h3><span>brands, items, tags, bodies, art</span></summary>
+        <div class="tablebox"><table>
+          <thead><tr><th>Table</th><th>Key columns</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">brands</td><td>name, affiliate program and params, art opt-in, status</td><td>Art opt-in records brand permission for AI art (P1)</td></tr>
+            <tr><td class="mono">items</td><td>brand, name, slot, Buy URL, price at listing, coin cost, wears, basic or trend, sizes sold, link status, status</td><td>Coin cost locked at listing <span class="tag">D4</span></td></tr>
+            <tr><td class="mono">item_tags</td><td>item, tag</td><td>Category, style, colour, theme such as <code>workwear</code></td></tr>
+            <tr><td class="mono">bodies</td><td>code, size range covered, pose template</td><td>Petite, mid, plus <span class="tag">D8</span></td></tr>
+            <tr><td class="mono">body_looks</td><td>body, skin tone, hair, face, layer images</td><td>Free variations on each body</td></tr>
+            <tr><td class="mono">item_art</td><td>item, body, variant, image key, status, check results</td><td>One row per item × body × variant. Only approved art is visible</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">An item appears on a body only when its art is approved for that body and the body falls inside the brand's sizes sold <span class="tag">D10</span>.</p>
+      </details>
+
+      <details>
+        <summary><h3>Players</h3><span>profiles, names, reputation, seasons</span></summary>
+        <div class="tablebox"><table>
+          <thead><tr><th>Table</th><th>Key columns</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">profiles</td><td>user, guest flag, age check passed at, stylist name, name status, preferred body</td><td>Default name like "Stylist 4821" <span class="tag">D33</span></td></tr>
+            <tr><td class="mono">name_reports</td><td>reported user, reporter, reason, status</td><td>Report button</td></tr>
+            <tr><td class="mono">stylist_stats</td><td>user, and per brief type, body and budget band: entries, head-to-heads, wins</td><td>Permanent reputation, never reset. Server only <span class="tag">D1</span></td></tr>
+            <tr><td class="mono">season_stats</td><td>user, season, total stars</td><td>Season leaderboard</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+
+      <details>
+        <summary><h3>Economy</h3><span>wallets, ledger, closet, settings, purchases</span></summary>
+        <div class="tablebox"><table>
+          <thead><tr><th>Table</th><th>Key columns</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">wallets</td><td>user, coins, Tags, pending Tags</td><td>Changed only by economy functions</td></tr>
+            <tr><td class="mono">ledger</td><td>user, currency, amount, reason, reference, unique idempotency key</td><td>Every coin and Tag movement, append only</td></tr>
+            <tr><td class="mono">closet</td><td>user, item, owned or loan, wears left, loan challenge, expiry</td><td>Loans tied to one challenge <span class="tag">D30</span></td></tr>
+            <tr><td class="mono">settings</td><td>key, value, version</td><td>Every economy and scoring number</td></tr>
+            <tr><td class="mono">store_products</td><td>SKU, price, what it grants, season</td><td>Coin packs, Tag packs, monthly card</td></tr>
+            <tr><td class="mono">purchases</td><td>user, provider, provider transaction ID (unique), SKU, status, receipt</td><td>Kept for guests too, for support recovery <span class="tag">D32</span></td></tr>
+            <tr><td class="mono">card_subscriptions</td><td>user, SKU, start, end, last claimed</td><td>Monthly card daily grants</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Free Tags (daily gift, voting) fill the wallet up to the cap of 20. Overflow waits in pending Tags and moves in as room frees up. Bought Tags ignore the cap.</p>
+      </details>
+
+      <details>
+        <summary><h3>Challenges and looks</h3><span>series, challenges, looks, scores</span></summary>
+        <div class="tablebox"><table>
+          <thead><tr><th>Table</th><th>Key columns</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">series</td><td>title, slot, bonus coins, bonus item, rules</td><td><span class="tag">D13</span> <span class="tag">D14</span></td></tr>
+            <tr><td class="mono">challenges</td><td>series and episode, type, brief, body, budget (optional), theme tag, minimum theme items, sponsor, entry Tags, prize table, open, close and vote-close times, state</td><td>See the lifecycle below</td></tr>
+            <tr><td class="mono">challenge_theme_items</td><td>challenge, item, loanable</td><td>Sponsored items are loanable</td></tr>
+            <tr><td class="mono">looks</td><td>user, challenge (empty for Today's Rack), body, body look, total coin cost, status, share image</td><td>One look per player per challenge</td></tr>
+            <tr><td class="mono">look_items</td><td>look, item, variant, closet row</td><td>Records whether an owned item or a loan was used</td></tr>
+            <tr><td class="mono">look_scores</td><td>look, head-to-heads, wins, score, stars, rank</td><td>Server only. The app sees stars <span class="tag">D22</span></td></tr>
+            <tr><td class="mono">rack_likes</td><td>look, user</td><td>Light feedback in Today's Rack</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+
+      <details>
+        <summary><h3>Voting</h3><span>head-to-heads and vote counters</span></summary>
+        <div class="tablebox"><table>
+          <thead><tr><th>Table</th><th>Key columns</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">matchups</td><td>challenge, voter, look A, look B, served at, voted at, winner, side picked, time to vote, weight</td><td>Created when a pair is served. Only served pairs accept a vote</td></tr>
+            <tr><td class="mono">vote_counters</td><td>user, date, votes, Tags earned</td><td>Every-3-votes reward and daily cap</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+
+      <details>
+        <summary><h3>Commerce</h3><span>Buy clicks and loan outcomes</span></summary>
+        <div class="tablebox"><table>
+          <thead><tr><th>Table</th><th>Key columns</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">buy_clicks</td><td>user, item, look, challenge, screen, time</td><td>Written by the Worker. Never rewarded <span class="tag">D29</span></td></tr>
+            <tr><td class="mono">loan_outcomes</td><td>challenge, item, user, kept, kept at</td><td>Keep rate and most-borrowed items for brand reports <span class="tag">D30</span></td></tr>
+          </tbody>
+        </table></div>
+      </details>
+    </section>
+
+    <section id="lifecycle">
+      <p class="eyebrow">05</p>
+      <h2>Challenge lifecycle</h2>
+      <p>A scheduled job checks every minute and moves any challenge whose time has passed to its next state. Every step can safely run twice, so a missed or repeated run never breaks anything.</p>
+      <div class="diagram">
+<pre class="mermaid">
+stateDiagram-v2
+  direction LR
+  [*] --> scheduled: admin creates it
+  scheduled --> submissions_open: opens
+  submissions_open --> voting: submissions close, loans expire
+  voting --> tallying: voting closes
+  tallying --> results: stars, prizes, series bonus
+  results --> [*]
+</pre>
+      </div>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th>Type</th><th>Submissions</th><th>Voting</th><th>Results</th></tr></thead>
+          <tbody>
+            <tr><td>Daily</td><td>24 hours</td><td>Next 24 hours</td><td>Day 3. A new daily opens every day</td></tr>
+            <tr><td>Weekly</td><td>Monday to Friday</td><td>Saturday and Sunday</td><td>Monday</td></tr>
+            <tr><td>Event</td><td colspan="3">1–2 a month on their own dates, tied to real moments like graduation or wedding season</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="two">
+        <div class="panel">
+          <h3>Entering a challenge</h3>
+          <ol>
+            <li>The challenge is open and this is the player's first entry.</li>
+            <li>Every item is owned with wears left, or is the player's one loan.</li>
+            <li>The look includes the minimum number of theme items.</li>
+            <li>The total is within budget, if the challenge has one.</li>
+            <li>Every item is available on the challenge's body.</li>
+            <li>Entry Tags are deducted. If the player is short, the app offers voting or buying Tags.</li>
+            <li>One wear is used on each owned item.</li>
+            <li>The look is saved as submitted.</li>
+          </ol>
+          <p class="lede" style="font-size:14.5px">The guided first challenge costs 0 Tags.</p>
+        </div>
+        <div class="panel">
+          <h3>Tallying results</h3>
+          <ol>
+            <li>Score each look: wins ÷ head-to-heads.</li>
+            <li>Convert to stars with the live bands.</li>
+            <li>Zero-vote looks: refund Tags, show "No votes this time".</li>
+            <li>Pay prizes by stars, recorded once each.</li>
+            <li>Rank by stars, ties broken by the hidden score.</li>
+            <li>Update stylist reputation and season totals.</li>
+            <li>Final series episode: pay the bonus to players who entered every episode.</li>
+            <li>Offer "Keep it for N coins" on loaned items.</li>
+            <li>Notify players that results are in.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="voting">
+      <p class="eyebrow">06</p>
+      <h2>Voting</h2>
+      <p>Voters judge two anonymous looks against the brief: the client, body, occasion, budget and goal. The system chooses what they see so that every look gets a fair share of head-to-heads.</p>
+      <div class="two">
+        <div class="panel">
+          <h3>Serving a pair</h3>
+          <ol>
+            <li>Pick the challenge in voting whose looks have the fewest head-to-heads so far.</li>
+            <li>Pick the look with the fewest head-to-heads, never the voter's own.</li>
+            <li>Pick a second look the voter hasn't seen paired with the first.</li>
+            <li>Randomise left and right, and record the pair as served.</li>
+            <li>Send the brief, both looks, their prices and current stars. Never the score.</li>
+          </ol>
+        </div>
+        <div class="panel">
+          <h3>Casting a vote</h3>
+          <ol>
+            <li>The vote must match a pair served to this voter. No Skip.</li>
+            <li>Record the winner, which side was picked and how long it took.</li>
+            <li>The vote counts for nothing if it took under a second, the voter keeps picking the same side, or the account is flagged as a bot. Taste is never judged.</li>
+            <li>Every 3rd vote pays 2 Tags, up to 10 Tags a day. Voting continues past the cap.</li>
+            <li>Serve the next pair.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th>Share of head-to-heads won</th><th>Stars</th></tr></thead>
+          <tbody>
+            <tr><td>80% or more</td><td>★★★★★</td></tr>
+            <tr><td>60–79%</td><td>★★★★</td></tr>
+            <tr><td>40–59%</td><td>★★★</td></tr>
+            <tr><td>20–39%</td><td>★★</td></tr>
+            <tr><td>Under 20%</td><td>★</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A weekly report compares how entrants and non-entrants vote in the same challenge. It's for measurement only and triggers nothing automatically <span class="tag">D20</span>.</p>
+    </section>
+
+    <section id="economy">
+      <p class="eyebrow">07</p>
+      <h2>Economy</h2>
+      <p>Every coin and Tag change happens on the server, in one transaction that updates the wallet and writes a ledger row. Each movement has a unique key, so a repeated request never pays twice. All values below are live settings.</p>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th>Setting</th><th>Starting value</th></tr></thead>
+          <tbody>
+            <tr class="group"><td colspan="2">Coins</td></tr>
+            <tr><td>Starting coins</td><td>150, plus about 8 free basics</td></tr>
+            <tr><td>Daily challenge prize</td><td class="mono">1★ 5 · 2★ 10 · 3★ 15 · 4★ 25 · 5★ 40</td></tr>
+            <tr><td>Weekly challenge prize</td><td>2× the daily amounts</td></tr>
+            <tr><td>Series completion bonus</td><td>100 coins and an exclusive item</td></tr>
+            <tr><td>Item price</td><td>Real price at listing, 1 coin per $1</td></tr>
+            <tr><td>Wears per item</td><td>Basics 12, trend pieces 5</td></tr>
+            <tr class="group"><td colspan="2">Tags</td></tr>
+            <tr><td>Daily gift / cap</td><td>4 a day, cap 20. Bought Tags can go above the cap</td></tr>
+            <tr><td>Voting</td><td>2 Tags per 3 votes, up to 10 Tags a day</td></tr>
+            <tr><td>Challenge entry</td><td>5 Tags</td></tr>
+            <tr><td>Coins to Tags</td><td>25 coins for 5 Tags</td></tr>
+            <tr class="group"><td colspan="2">Store</td></tr>
+            <tr><td>Coin pack</td><td>$4.99 for 500 coins</td></tr>
+            <tr><td>Monthly card</td><td>$4.99 for 50 coins and 3 Tags a day for 30 days</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="two">
+        <div class="panel">
+          <h3>Payments now: web</h3>
+          <p>The app opens Stripe Checkout. Stripe confirms the payment to a webhook, which checks the signature and credits the wallet. Each Stripe transaction can credit only once.</p>
+        </div>
+        <div class="panel">
+          <h3>Payments later: native apps</h3>
+          <p>Apple and Google purchases go through RevenueCat, whose webhook uses the same crediting function. Check the stores' current rules on web payment links before Phase 3.</p>
+        </div>
+      </div>
+      <p>Guests who buy see the "Log in to keep your purchases safe" prompt and can continue anyway. Their receipts are stored so support can reconnect a lost account <span class="tag">D32</span>.</p>
+    </section>
+
+    <section id="art">
+      <p class="eyebrow">08</p>
+      <h2>Art pipeline</h2>
+      <p>A script the founder runs weekly. It turns product photos into avatar layers, one per item, body and variant.</p>
+      <div class="diagram">
+<pre class="mermaid">
+flowchart LR
+  A[Admin adds item and photos] --> B[Photos stored in R2]
+  B --> C[Generate item on each body]
+  C --> D{Automatic checks}
+  D -->|fail| C
+  D -->|pass| E[Review in admin pages]
+  E -->|regenerate| C
+  E -->|approve, sponsored| F[Brand approval]
+  F --> G[Published]
+  E -->|approve| G
+</pre>
+      </div>
+      <div class="two">
+        <div class="panel">
+          <h3>Automatic checks</h3>
+          <ul>
+            <li>Correct size and a transparent background</li>
+            <li>The garment sits in the right area for its slot on the pose</li>
+            <li>Colour is close to the product photo</li>
+            <li>No stray body parts or faces</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Volume</h3>
+          <ul>
+            <li>Boutique: ~30 items × 3 bodies, plus tucked versions ≈ 90–120 images a week</li>
+            <li>Store: about 10× that, with the same pipeline</li>
+            <li>Images stored as <code>art/{item}/{body}/{variant}.webp</code></li>
+          </ul>
+        </div>
+      </div>
+      <h3>How a look is drawn</h3>
+      <p>Every layer image has the same canvas size. The app stacks them in a fixed order:</p>
+      <div class="layers">
+        <span>body</span><i>→</i><span>base</span><i>→</i><span>bottoms</span><i>→</i><span>tops (tucked or untucked)</span><i>→</i><span>outerwear</span><i>→</i><span>shoes</span><i>→</i><span>accessories</span><i>→</i><span>hair</span>
+      </div>
+      <p>Share cards and results images are captured from the stacked view on the player's phone and uploaded. Every look carries the label "Styling preview. Check the brand's size guide."</p>
+    </section>
+
+    <section id="buy">
+      <p class="eyebrow">09</p>
+      <h2>Buy links</h2>
+      <p>Every Buy button points to <code>go.&lt;domain&gt;/b/{item}?l={look}&amp;c={challenge}&amp;s={screen}</code>.</p>
+      <ol class="steps">
+        <li><span>The Worker looks up the item's Buy URL and the brand's affiliate tag from a cached copy.</span></li>
+        <li><span>It redirects the player straight away, with the affiliate tag added where one exists.</span></li>
+        <li><span>It logs the click after redirecting, so the player never waits for it.</span></li>
+      </ol>
+      <p>Once a week the Worker requests every Buy link. A link broken on two runs in a row is marked dead and the Buy button is hidden. The item stays playable <span class="tag">D4</span>.</p>
+    </section>
+
+    <section id="identity">
+      <p class="eyebrow">10</p>
+      <h2>Identity and safety</h2>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th>Moment</th><th>What happens</th></tr></thead>
+          <tbody>
+            <tr><td>First launch</td><td>Date-of-birth check. Under-18s can't continue. Then an anonymous account is created on the server, with a bot check on web, a default stylist name and the starter kit.</td></tr>
+            <tr><td>Logging in</td><td>Apple, Google or an email link attaches to the same account. Nothing is moved or lost.</td></tr>
+            <tr><td>Login required</td><td>Borrowing from friends (V2) and connecting social accounts.</td></tr>
+            <tr><td>Real-money purchase</td><td>Login prompt, with the option to continue as a guest after a warning.</td></tr>
+            <tr><td>Guest limits</td><td>Caps on new guest accounts per device and network. App integrity checks from Apple and Google in Phase 3.</td></tr>
+            <tr><td>Stylist names</td><td>Checked against an offensive-word list. Reported names go to the admin queue and can be reset.</td></tr>
+            <tr><td>Data access</td><td>Players read their own wallet, closet and looks, plus public leaderboards and stars. Scores, head-to-heads and reputation stats are never readable by the app.</td></tr>
+            <tr><td>Teen mode (later)</td><td>A separate audience with its own data, never mixed with adults.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="analytics">
+      <p class="eyebrow">11</p>
+      <h2>Analytics</h2>
+      <p>The Phase 2 dashboard is parked (P3), but these events are logged from the first build, tied to the same user ID for guests and accounts:</p>
+      <div class="layers">
+        <span>app_open</span><span>dob_gate_passed</span><span>guest_created</span><span>account_linked</span><span>daily_gift_claimed</span><span>rack_item_tried</span><span>rack_look_saved</span><span>look_item_added</span><span>look_item_removed</span><span>look_abandoned</span><span>challenge_entered</span><span>entry_blocked</span><span>pair_served</span><span>vote_cast</span><span>vote_tags_earned</span><span>results_viewed</span><span>stars_received</span><span>item_bought</span><span>tags_bought</span><span>store_opened</span><span>purchase_started</span><span>purchase_completed</span><span>buy_clicked</span><span>loan_taken</span><span>loan_kept</span><span>share_card_created</span>
+      </div>
+    </section>
+
+    <section id="plan">
+      <p class="eyebrow">12</p>
+      <h2>Build plan</h2>
+      <p><b>Phase 1, weeks 1–8:</b> no build. The TikTok and Instagram challenge account, a creator wave and brand outreach run while the legal review (P2) and image rights (P1) get settled.</p>
+      <p><b>Phase 2, weeks 8–16:</b> the mobile web prototype for 200 players, in seven milestones built in order.</p>
+      <ol class="milestones">
+        <li><div class="mhead"><span class="mid">M1</span><h3>Foundations</h3></div><p>Expo web app on Cloudflare Pages, Supabase project, age check, guest accounts, profiles and names, live settings, Sentry, PostHog.</p><div class="tags"><span class="tag">D31</span><span class="tag">D34</span><span class="tag">D35</span></div></li>
+        <li><div class="mhead"><span class="mid">M2</span><h3>Catalog and art</h3></div><p>Admin pages for brands, items, tags and sizes. The art pipeline script, automatic checks, review queue and R2 storage.</p><div class="tags"><span class="tag">D2–D10</span><span class="tag">D28</span></div></li>
+        <li><div class="mhead"><span class="mid">M3</span><h3>Styling and closet</h3></div><p>Layered avatar, closet, buying items, wears, starter kit, and Today's Rack with try, save and like.</p><div class="tags"><span class="tag">D7</span><span class="tag">D8</span><span class="tag">D26</span><span class="tag">D27</span></div></li>
+        <li><div class="mhead"><span class="mid">M4</span><h3>Challenges</h3></div><p>Challenge and series admin, the calendar, the scheduled state changes, entry rules for theme items and budget, and the guided first challenge.</p><div class="tags"><span class="tag">D11–D14</span></div></li>
+        <li><div class="mhead"><span class="mid">M5</span><h3>Voting and results</h3></div><p>Pair serving, vote casting, abuse checks, Tag rewards and caps, tallying, stars, prizes, zero-vote refunds, leaderboards and the results screen.</p><div class="tags"><span class="tag">D16–D25</span><span class="tag">D33</span></div></li>
+        <li><div class="mhead"><span class="mid">M6</span><h3>Economy and store</h3></div><p>Wallets and ledger, daily gift, pending Tags, Stripe Checkout and webhook, coin and Tag packs, monthly card, guest purchase warning.</p><div class="tags"><span class="tag">D21</span><span class="tag">D27</span><span class="tag">D32</span></div></li>
+        <li><div class="mhead"><span class="mid">M7</span><h3>Commerce and launch polish</h3></div><p>Buy-link Worker, dead-link check, share cards, sponsored loans with the keep flow, notifications.</p><div class="tags"><span class="tag">D29</span><span class="tag">D30</span></div></li>
+      </ol>
+      <div class="two">
+        <div class="panel">
+          <h3>Left out of Phase 2 on purpose</h3>
+          <ul>
+            <li>Native apps and RevenueCat</li>
+            <li>Brand portal</li>
+            <li>Friends and borrowing</li>
+            <li>Public profiles and teen mode</li>
+            <li>Photoreal renders, more bodies or poses</li>
+            <li>The trend-data product</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Phase 3: native and growth</h3>
+          <ul>
+            <li>The same Expo code to the App Store and Google Play</li>
+            <li>RevenueCat, push notifications, app integrity checks</li>
+            <li>Then, when the numbers justify it: brand portal, Store-size art volume, public profiles, more bodies</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="costs">
+      <p class="eyebrow">13</p>
+      <h2>Running costs</h2>
+      <p>Estimates, not quotes.</p>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th>Item</th><th class="num">Phase 2 (200 players)</th><th class="num">~10,000 players</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Supabase</td><td class="num">$25</td><td class="num">$25–110</td><td>Pro plan. The free tier pauses inactive projects</td></tr>
+            <tr><td>Cloudflare</td><td class="num">~$0</td><td class="num">$5–20</td><td>R2 has no download fees</td></tr>
+            <tr><td>AI image generation</td><td class="num">$15–40</td><td class="num">$150–400</td><td>Store-size volume at 10,000 players</td></tr>
+            <tr><td>PostHog, Sentry</td><td class="num">$0</td><td class="num">$0–50</td><td>Free tiers until event volume grows</td></tr>
+            <tr><td>Domain</td><td class="num">~$2</td><td class="num">~$2</td><td></td></tr>
+            <tr class="total"><td>Total per month</td><td class="num">~$45–70</td><td class="num">~$200–600</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Stripe (about 3% + 30¢ per payment) and later the app stores (15–30%) take a share of revenue rather than a monthly fee.</p>
+    </section>
+
+    <section id="risks">
+      <p class="eyebrow">14</p>
+      <h2>Risks and open items</h2>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th>Item</th><th>Risk</th><th>Plan</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>P1. Image rights</td><td>AI art made from brand photos may need permission</td><td>Settle before M2 reaches players. Brand opt-in is already in the data model</td><td><span class="status open">Open</span></td></tr>
+            <tr><td>P2. Legal review</td><td>Contests, age check, image rights, affiliate disclosures</td><td>Schedule before Phase 2 opens to players</td><td><span class="status open">Open</span></td></tr>
+            <tr><td>P3. Dashboard</td><td>The go/no-go needs agreed metrics</td><td>Events logged from M1, dashboard built from them later</td><td><span class="status open">Open</span></td></tr>
+            <tr><td>Daily challenge</td><td>About 8 briefs a week to write</td><td>A brief template in the admin pages, AI drafts later</td><td><span class="status open">Assumed</span></td></tr>
+            <tr><td>Vote supply</td><td>200 players may not vote enough for daily and weekly</td><td>Pairing favours under-voted looks, and voting earns Tags. Watch head-to-heads per look</td><td><span class="status done">Planned</span></td></tr>
+            <tr><td>Art consistency</td><td>Colour, fit or pose drifting across items</td><td>Automatic checks, human review, fixed pose templates</td><td><span class="status done">Planned</span></td></tr>
+            <tr><td>Scheduled jobs</td><td>A missed state change delays results</td><td>Steps are safe to repeat and catch up on anything overdue. Alerts on overdue challenges</td><td><span class="status done">Planned</span></td></tr>
+            <tr><td>App store rules</td><td>Digital goods and web payment links inside native apps</td><td>Check current rules before Phase 3</td><td><span class="status open">Later</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>Source: <span class="mono">architecture/decisions.md</span> and <span class="mono">architecture/tech-design.md</span> on the <span class="mono">architecture-decisions</span> branch. "Styled by People" is a working name.</footer>
+  </main>
+</div>
