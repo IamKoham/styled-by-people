@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Purchase result</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500;1,6..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#8e2a5a}a:hover{color:#5e1a3b}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #fffafa; color: #1f2b24; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: flex; justify-content: flex-end; padding: 6px 8px 0">
+    <a href="Store.dc.html" aria-label="Close" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1f2b24"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 24px 28px 0">
+    <span aria-hidden="true" style="width: 104px; height: 104px; border-radius: 50%; background: {{v.ringBg}}; color: {{v.ringFg}}; display: flex; align-items: center; justify-content: center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="{{v.iconPath}}"/></svg></span>
+    <h1 style="margin: 8px 0 0; font-family: 'Bodoni Moda', Didot, serif; font-style: italic; font-weight: 700; font-size: 30px; line-height: 1.15">{{v.lead}} <span style="color: {{sage}}">{{v.word}}</span></h1>
+    <p style="margin: 0; font-size: 14px; color: #4a524d">{{v.body}}</p>
+  </div>
+  <dl style="margin: 22px 16px 0; padding: 4px 14px; border-radius: 16px; border: 1px solid #e6eae3; background: #ffffff; display: grid; grid-template-columns: auto 1fr; font-size: 13px">
+    <sc-for list="{{v.rows}}" as="r" hint-placeholder-count="3">
+      <dt style="padding: 10px 0; color: #5c6660; border-bottom: {{r.line}}">{{r.k}}</dt>
+      <dd style="margin: 0; padding: 10px 0; text-align: right; font-weight: 600; border-bottom: {{r.line}}">{{r.val}}</dd>
+    </sc-for>
+  </dl>
+  <div style="flex-grow: 1"></div>
+  <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 20px 18px">
+    <a href="{{v.href}}" style="height: 52px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-size: 15px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">{{v.cta}}</a>
+    <a href="{{v.href2}}" style="align-self: center; min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 600">{{v.cta2}}</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"outcome":{"editor":"enum","default":"success","options":["success","failed"]},"accent":{"editor":"color","default":"#8e2a5a","options":["#8e2a5a","#6b3a7a","#a8476a"]},"sage":{"editor":"color","default":"#5e7a62","options":["#5e7a62","#7d9479","#3f5a46"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#8e2a5a';
+    const sage = this.props.sage ?? '#5e7a62';
+    const ok = (this.props.outcome ?? 'success') === 'success';
+    const line = '1px solid #eef1ec';
+    const v = { v: ok ? {
+      ringBg: '#e2e9de', ringFg: sage, iconPath: 'M5 12l5 5 9-10', lead: "You're all", word: 'set',
+      body: '500 coins are in your account. Your rust blouse is waiting.',
+      rows: [{ k: 'Coin pack', val: '500 coins' }, { k: 'Paid', val: '$4.99 · App Store' }, { k: 'New balance', val: '512 coins' }],
+      cta: 'Get the rust blouse · 30 coins', href: 'Rack.dc.html', cta2: 'Back to the Store', href2: 'Store.dc.html'
+    } : {
+      ringBg: '#efe6dc', ringFg: '#85684d', iconPath: 'M12 7v6M12 17h.01M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0', lead: "That didn't go", word: 'through',
+      body: "You weren't charged. The App Store couldn't finish the payment.",
+      rows: [{ k: 'Coin pack', val: '500 coins' }, { k: 'Charged', val: 'Nothing' }, { k: 'Balance', val: '12 coins' }],
+      cta: 'Try again', href: 'Store.dc.html', cta2: 'Get help', href2: 'Settings.dc.html'
+    } };
+    v.v.rows = v.v.rows.map((r, i) => ({ ...r, line: i < 2 ? line : '0' }));
+    return { accent, sage, ...v };
+  }
+}
+</script>
+</body>
+</html>

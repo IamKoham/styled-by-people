@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leaderboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500;1,6..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#8e2a5a}a:hover{color:#5e1a3b}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #fffafa; color: #1f2b24; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 6px; padding: 8px 12px 6px; flex-shrink: 0">
+    <a href="Profile.dc.html" aria-label="Back to profile" style="width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #1f2b24"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <div style="display: flex; flex-direction: column; min-width: 0"><h1 style="margin: 0; font-family: 'Bodoni Moda', Didot, serif; font-style: italic; font-weight: 700; font-size: 22px; line-height: 1.15">Season <span style="color: {{sage}}">1</span></h1><span style="font-size: 12px; color: #5c6660">Ends in 23 days · stars from your looks</span></div>
+    
+  </div>
+  <div role="tablist" aria-label="Leaderboard scope" style="display: flex; gap: 6px; padding: 8px 0 0 12px; overflow: hidden; white-space: nowrap; flex-shrink: 0">
+    <sc-for list="{{tabs}}" as="c" hint-placeholder-count="3">
+      <button role="tab" aria-selected="{{c.on}}" onClick="{{c.pick}}" style="flex-shrink: 0; height: 34px; padding: 0 13px; border-radius: 999px; border: {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-size: 13px; font-weight: {{c.fw}}">{{c.name}}</button>
+    </sc-for>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 14px 16px 0; align-items: end">
+    <sc-for list="{{podium}}" as="p" hint-placeholder-count="3">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+        <span style="width: 52px; height: 52px; border-radius: 50%; background: {{p.bg}}; display: flex; align-items: center; justify-content: center; font-family: 'Bodoni Moda', Didot, serif; font-style: italic; font-weight: 700; font-size: 22px">{{p.initial}}</span>
+        <span style="font-size: 12px; font-weight: 600; white-space: nowrap">{{p.name}}</span>
+        <span style="width: 100%; height: {{p.h}}; border-radius: 12px 12px 4px 4px; background: {{p.bg}}; display: flex; flex-direction: column; align-items: center; justify-content: center"><b style="font-family: 'Bodoni Moda', Didot, serif; font-style: italic; font-weight: 700; font-size: 22px">{{p.rank}}</b><span style="font-size: 12px">{{p.stars}} ★</span></span>
+      </div>
+    </sc-for>
+  </div>
+  <ol style="list-style: none; margin: 12px 0 0; padding: 0 16px; flex-grow: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column">
+    <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+      <li style="display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid #eef1ec">
+        <span style="width: 32px; font-size: 13px; font-weight: 600; color: #5c6660">{{r.rank}}</span>
+        <span style="width: 32px; height: 32px; border-radius: 50%; background: #efe6dc; display: flex; align-items: center; justify-content: center; font-family: 'Bodoni Moda', Didot, serif; font-style: italic; font-weight: 700; font-size: 15px">{{r.initial}}</span>
+        <span style="flex-grow: 1; font-size: 14px">{{r.name}}</span>
+        <span style="font-size: 13px; font-weight: 600">{{r.stars}} ★</span>
+      </li>
+    </sc-for>
+  </ol>
+  <div style="margin: 0 12px 8px; padding: 0 14px; min-height: 52px; border-radius: 14px; background: #1f2b24; color: #fffafa; display: flex; align-items: center; gap: 12px; flex-shrink: 0">
+    <span style="width: 40px; font-size: 13px; font-weight: 600">{{me.rank}}</span>
+    <span style="flex-grow: 1; font-size: 14px; font-weight: 600">You · Stylist 4821</span>
+    <span style="font-size: 13px; font-weight: 600">{{me.stars}} ★</span>
+  </div>
+  <nav style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #e6eae3; background: #fffafa; padding: 4px 0 12px; flex-shrink: 0" aria-label="Main">
+    <a href="Challenges.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; color: #5c6660; font-size: 10.5px; font-weight: 500; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Challenges</a>
+    <a href="Rack.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; color: #5c6660; font-size: 10.5px; font-weight: 500; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 6a2 2 0 1 1 2-2c0 1-2 1.5-2 3v1M12 8l-9 7h18z"/></svg>Rack</a>
+    <a href="Mix.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; color: #5c6660; font-size: 10.5px; font-weight: 500; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="8" height="14" rx="2"/><rect x="13" y="5" width="8" height="14" rx="2"/></svg>Vote</a>
+    <a href="Profile.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; color: {{accent}}; font-size: 10.5px; font-weight: 600; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8e2a5a","options":["#8e2a5a","#6b3a7a","#a8476a"]},"sage":{"editor":"color","default":"#5e7a62","options":["#5e7a62","#7d9479","#3f5a46"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'Everyone' }; }
+  renderVals() {
+    const accent = this.props.accent ?? '#8e2a5a';
+    const sage = this.props.sage ?? '#5e7a62';
+    const chip = (list, key, field) => list.map((name) => {
+      const on = this.state[field] === name;
+      return { name, on, bg: on ? '#1f2b24' : '#ffffff', fg: on ? '#fffafa' : '#1f2b24', border: on ? '1px solid #1f2b24' : '1px solid #dfe6db', fw: on ? '600' : '400', pick: () => this.setState({ [field]: name }) };
+    });
+    const data = {
+      Everyone: { top: [['Stylist 1093', 212], ['Stylist 3310', 205], ['Stylist 0458', 198]], rest: [[4, 'Stylist 7702', 190], [5, 'Stylist 2219', 187], [6, 'Stylist 5150', 181], [7, 'Stylist 6631', 176], [8, 'Stylist 9047', 170], [9, 'Stylist 1288', 168]], me: ['#214', 31] },
+      Friends: { top: [['Ana', 64], ['Stylist 4821', 31], ['Jo', 28]], rest: [[4, 'Priya', 22], [5, 'Sam', 15]], me: ['#2', 31] },
+      'This week': { top: [['Stylist 5150', 40], ['Stylist 1093', 37], ['Stylist 8820', 33]], rest: [[4, 'Stylist 2219', 31], [5, 'Stylist 7702', 30], [6, 'Stylist 0458', 28], [7, 'Stylist 3310', 27], [8, 'Stylist 6631', 25], [9, 'Stylist 9047', 24]], me: ['#57', 9] }
+    }[this.state.tab];
+    const order = [1, 0, 2], hs = ['96px', '72px', '56px'], bgs = ['#f7e3e1', '#e2e9de', '#efe6dc'];
+    const podium = order.map((i) => ({ rank: i + 1, name: data.top[i][0], stars: data.top[i][1], initial: data.top[i][0][0], h: hs[i], bg: bgs[i] }));
+    const rows = data.rest.map((r) => ({ rank: r[0], name: r[1], stars: r[2], initial: r[1][0] }));
+    const v = { tabs: chip(['Everyone', 'Friends', 'This week'], 0, 'tab'), podium, rows, me: { rank: data.me[0], stars: data.me[1] } };
+    return { accent, sage, ...v };
+  }
+}
+</script>
+</body>
+</html>

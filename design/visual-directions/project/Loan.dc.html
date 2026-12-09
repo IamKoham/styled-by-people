@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sponsored loan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500;1,6..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#8e2a5a}a:hover{color:#5e1a3b}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #fffafa; color: #1f2b24; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 6px; padding: 8px 12px 6px; flex-shrink: 0">
+    <a href="Closet.dc.html" aria-label="Back to closet" style="width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #1f2b24"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <div style="display: flex; flex-direction: column; min-width: 0"><h1 style="margin: 0; font-family: 'Bodoni Moda', Didot, serif; font-style: italic; font-weight: 700; font-size: 22px; line-height: 1.15">Your <span style="color: {{sage}}">loan</span></h1><span style="font-size: 12px; color: #5c6660">Sponsored by [BRAND]</span></div>
+    
+  </div>
+  <div style="position: relative; height: 260px; flex-shrink: 0; margin: 4px 12px 0; border-radius: 22px; background: #f7e3e1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #9a5a62; font-size: 12px">
+    <svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.9" aria-hidden="true"><path d="M3 10h18v4H3zM10 9h4v6h-4z"/></svg>
+    Product photo
+    <span style="position: absolute; top: 12px; left: 12px; background: #ffffff; border-radius: 999px; padding: 4px 11px; font-size: 11px; font-weight: 600; color: #1f2b24">ON LOAN</span>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 20px 0">
+    <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #5c6660">[BRAND]</span>
+    <b style="font-size: 18px; font-weight: 600">Camel wrap belt</b>
+    <span style="font-size: 13px; color: #5c6660">Borrowed free for First job interview</span>
+  </div>
+  <ol style="list-style: none; margin: 0; padding: 14px 20px 0; display: flex; flex-direction: column; gap: 10px">
+    <li style="display: flex; gap: 10px; align-items: center; font-size: 13px"><span style="width: 22px; height: 22px; border-radius: 50%; background: {{sage}}; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>Worn in your look · entered</li>
+    <li style="display: flex; gap: 10px; align-items: center; font-size: 13px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #c9d1c5"></span>Goes back when results are in, tomorrow night</li>
+  </ol>
+  <div style="margin: 16px 16px 0; padding: 12px 14px; border-radius: 16px; border: 1.5px solid {{sage}}; background: #ffffff; display: flex; flex-direction: column; gap: 4px">
+    <b style="font-size: 14px; font-weight: 600">Love it? Keep it in your closet</b>
+    <span style="font-size: 12px; color: #5c6660">20 coins instead of 30 · 12 wears · offer ends with the loan</span>
+  </div>
+  <div style="flex-grow: 1"></div>
+  <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 20px 18px">
+    <a href="Closet.dc.html" style="height: 52px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-size: 15px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">Keep it · 20 coins</a>
+    <a href="Closet.dc.html" style="align-self: center; min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 600">Let it go back</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8e2a5a","options":["#8e2a5a","#6b3a7a","#a8476a"]},"sage":{"editor":"color","default":"#5e7a62","options":["#5e7a62","#7d9479","#3f5a46"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#8e2a5a';
+    const sage = this.props.sage ?? '#5e7a62';
+
+    return { accent, sage };
+  }
+}
+</script>
+</body>
+</html>

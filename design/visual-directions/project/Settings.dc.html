@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500;1,6..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#8e2a5a}a:hover{color:#5e1a3b}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #fffafa; color: #1f2b24; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 6px; padding: 8px 12px 6px; flex-shrink: 0">
+    <a href="Profile.dc.html" aria-label="Back to profile" style="width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #1f2b24"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <div style="display: flex; flex-direction: column; min-width: 0"><h1 style="margin: 0; font-family: 'Bodoni Moda', Didot, serif; font-style: italic; font-weight: 700; font-size: 22px; line-height: 1.15"><span style="color: {{sage}}">Settings</span></h1></div>
+    
+  </div>
+  <h2 style="margin: 12px 20px 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #5c6660">ACCOUNT</h2>
+  <ul style="list-style: none; margin: 0 16px; padding: 0 12px; border-radius: 14px; border: 1px solid #e6eae3; background: #ffffff"><li style="display: flex; align-items: center; gap: 12px; min-height: 44px; border-bottom: 0"><span style="display: flex; flex-direction: column; flex-grow: 1"><span style="font-size: 14px">Signed in with Apple</span><span style="font-size: 12px; color: #5c6660">s•••@privaterelay.appleid.com</span></span><span style="color: #5c6660; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></li></ul>
+  <h2 style="margin: 12px 20px 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #5c6660">NOTIFICATIONS</h2>
+  <ul style="list-style: none; margin: 0 16px; padding: 0 12px; border-radius: 14px; border: 1px solid #e6eae3; background: #ffffff"><sc-for list="{{toggles}}" as="t" hint-placeholder-count="4"><li style="display: flex; align-items: center; gap: 12px; min-height: 44px; border-bottom: {{t.line}}"><span style="flex-grow: 1; font-size: 14px">{{t.label}}</span><button role="switch" aria-checked="{{t.on}}" aria-label="{{t.label}}" onClick="{{t.flip}}" style="width: 44px; height: 26px; border-radius: 13px; border: 0; padding: 3px; background: {{t.bg}}; display: flex; justify-content: {{t.side}}"><span style="width: 20px; height: 20px; border-radius: 50%; background: #ffffff; display: block"></span></button></li></sc-for></ul>
+  <h2 style="margin: 12px 20px 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #5c6660">PURCHASES</h2>
+  <ul style="list-style: none; margin: 0 16px; padding: 0 12px; border-radius: 14px; border: 1px solid #e6eae3; background: #ffffff"><li style="display: flex; align-items: center; gap: 12px; min-height: 44px; border-bottom: 1px solid #eef1ec"><span style="display: flex; flex-direction: column; flex-grow: 1"><span style="font-size: 14px">Restore purchases</span></span><span style="color: #5c6660; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></li><li style="display: flex; align-items: center; gap: 12px; min-height: 44px; border-bottom: 0"><span style="display: flex; flex-direction: column; flex-grow: 1"><span style="font-size: 14px">Purchase history</span></span><span style="color: #5c6660; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></li></ul>
+  <h2 style="margin: 12px 20px 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #5c6660">PRIVACY AND HELP</h2>
+  <ul style="list-style: none; margin: 0 16px; padding: 0 12px; border-radius: 14px; border: 1px solid #e6eae3; background: #ffffff"><li style="display: flex; align-items: center; gap: 12px; min-height: 44px; border-bottom: 1px solid #eef1ec"><span style="display: flex; flex-direction: column; flex-grow: 1"><span style="font-size: 14px">Download my data</span></span><span style="color: #5c6660; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></li><li style="display: flex; align-items: center; gap: 12px; min-height: 44px; border-bottom: 0"><span style="display: flex; flex-direction: column; flex-grow: 1"><span style="font-size: 14px">Help, terms and privacy</span></span><span style="color: #5c6660; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></li></ul>
+  <div style="flex-grow: 1"></div>
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 20px 16px">
+    <button style="min-height: 44px; border: 0; background: none; color: #1f2b24; font-size: 14px; font-weight: 600">Sign out</button>
+    <button style="min-height: 44px; border: 0; background: none; color: #5c6660; font-size: 13px; text-decoration: underline">Delete account</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8e2a5a","options":["#8e2a5a","#6b3a7a","#a8476a"]},"sage":{"editor":"color","default":"#5e7a62","options":["#5e7a62","#7d9479","#3f5a46"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { results: true, gift: true, deadlines: true, rack: false }; }
+  renderVals() {
+    const accent = this.props.accent ?? '#8e2a5a';
+    const sage = this.props.sage ?? '#5e7a62';
+    const defs = [['results', 'Results are in'], ['gift', 'Daily gift'], ['deadlines', 'Deadlines (real ones only)'], ['rack', 'New on the Rack']];
+    const toggles = defs.map(([k, label], i) => {
+      const on = this.state[k];
+      return { label, on, bg: on ? sage : '#c9d1c5', side: on ? 'flex-end' : 'flex-start', line: i < 3 ? '1px solid #eef1ec' : '0', flip: () => this.setState({ [k]: !on }) };
+    });
+    const v = { toggles };
+    return { accent, sage, ...v };
+  }
+}
+</script>
+</body>
+</html>

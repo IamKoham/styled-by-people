@@ -20,7 +20,7 @@ a{color:#8e2a5a}a:hover{color:#5e1a3b}
   </div>
   <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 20px 12px">
     <h1 style="margin: 0; font-family: 'Bodoni Moda', Didot, serif; font-style: italic; font-weight: 700; font-size: 30px; line-height: 1.1">Your starter <span style="color: {{sage}}">kit</span></h1>
-    <p style="margin: 0; font-size: 14px; color: #4a524d">Romantic vibe · 8 pieces, 12 wears each</p>
+    <p style="margin: 0; font-size: 14px; color: #4a524d">Romantic + Minimal · 8 pieces, 12 wears each</p>
   </div>
 
   <div style="margin: 0 16px 12px; padding: 12px 14px; border-radius: 16px; background: #f7e3e1; display: flex; align-items: center; gap: 12px">
@@ -59,7 +59,7 @@ a{color:#8e2a5a}a:hover{color:#5e1a3b}
 
   <div style="flex-grow: 1"></div>
   <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 20px 22px">
-    <a href="Styling.dc.html" style="height: 52px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-size: 15px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">Start my first look</a>
+    <a href="FirstBrief.dc.html" style="height: 52px; border-radius: 999px; background: {{accent}}; color: #ffffff; font-size: 15px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">Start my first look</a>
     <p style="margin: 0; font-size: 12px; color: #5c6660; text-align: center">A guided challenge. Free to enter, no Tags needed.</p>
   </div>
 </div>
@@ -75,6 +75,7 @@ class Component extends DCLogic {
     const bag = 'M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2';
     const ess = { tag: 'Essential', bg: '#efe6dc', fg: '#85684d', tagFg: '#5a4e42' };
     const rom = { tag: 'Romantic', bg: '#f7e3e1', fg: '#9a5a62', tagFg: '#7a3f48' };
+    const min = { tag: 'Minimal', bg: '#e2e9de', fg: '#5e7262', tagFg: '#3f5a46' };
     const kit = [
       { ...ess, name: 'White tee', icon: top },
       { ...ess, name: 'Blue jeans', icon: pants },
@@ -82,12 +83,12 @@ class Component extends DCLogic {
       { ...ess, name: 'Everyday tote', icon: bag },
       { ...rom, name: 'Floral midi dress', icon: dress },
       { ...rom, name: 'Ruffle blouse', icon: top },
-      { ...rom, name: 'Cardigan', icon: top },
-      { ...rom, name: 'Ballet flats', icon: shoe }
+      { ...min, name: 'Black slip dress', icon: dress },
+      { ...min, name: 'Wide-leg trousers', icon: pants }
     ];
     const week = [
       { day: 1, title: 'Starter kit + 150 coins', sub: 'Today', done: true, later: false, bg: '#e2e9de', border: '1px solid #e2e9de', chipBg: sage, chipFg: '#ffffff' },
-      { day: 3, title: 'A bonus trend piece', sub: 'Picked to match your vibe', done: false, later: true, bg: '#ffffff', border: '1px solid #e6eae3', chipBg: '#f7e3e1', chipFg: '#1f2b24' },
+      { day: 3, title: 'A bonus trend piece', sub: 'Picked to match your vibes', done: false, later: true, bg: '#ffffff', border: '1px solid #e6eae3', chipBg: '#f7e3e1', chipFg: '#1f2b24' },
       { day: 7, title: 'New-stylist exclusive', sub: 'Only for your first week', done: false, later: true, bg: '#ffffff', border: '1px solid #e6eae3', chipBg: '#f7e3e1', chipFg: '#1f2b24' }
     ];
     return { accent: this.props.accent ?? '#8e2a5a', sage, kit, week };

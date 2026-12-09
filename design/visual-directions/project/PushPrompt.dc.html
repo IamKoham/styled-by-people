@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notification permission</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500;1,6..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#8e2a5a}a:hover{color:#5e1a3b}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #8a8587; color: #1f2b24; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4; display: flex; flex-direction: column; overflow: hidden">
+  <a href="LookEntered.dc.html" aria-label="Close" style="height: 330px; flex-shrink: 0; display: block"></a>
+  <div role="dialog" aria-label="Turn on notifications" style="flex-grow: 1; background: #fffafa; border-radius: 24px 24px 0 0; display: flex; flex-direction: column; padding: 8px 20px 0">
+    <span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #dcd3d4; margin-bottom: 16px"></span>
+    <span style="width: 52px; height: 52px; border-radius: 50%; background: #e2e9de; color: {{sage}}; display: flex; align-items: center; justify-content: center; margin-bottom: 10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg></span>
+    <h1 style="margin: 0; font-family: 'Bodoni Moda', Didot, serif; font-style: italic; font-weight: 700; font-size: 24px; line-height: 1.15">Want to know when your <span style="color: {{sage}}">stars</span> land?</h1>
+    <ul style="list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px"><li style="display: flex; align-items: center; gap: 10px; font-size: 14px"><span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; background: #f7e3e1; display: flex; align-items: center; justify-content: center; color: #1f2b24"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span>When your results are in</li><li style="display: flex; align-items: center; gap: 10px; font-size: 14px"><span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; background: #e2e9de; display: flex; align-items: center; justify-content: center; color: #1f2b24"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1-3-5-3-5 0M12 7c1-3 5-3 5 0"/></svg></span>When your daily gift is ready</li><li style="display: flex; align-items: center; gap: 10px; font-size: 14px"><span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; background: #efe6dc; display: flex; align-items: center; justify-content: center; color: #1f2b24"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 7v5l3 2M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0"/></svg></span>Before a brief you entered closes</li></ul>
+    <p style="margin: 12px 0 0; font-size: 12px; color: #5c6660">Two a day at most. Change it any time in Settings.</p>
+    <div style="flex-grow: 1"></div>
+    <button style="height: 52px; border-radius: 999px; border: 0; background: {{accent}}; color: #ffffff; font-size: 15px; font-weight: 600">Turn on notifications</button>
+    <a href="LookEntered.dc.html" style="align-self: center; min-height: 44px; margin-bottom: 12px; display: flex; align-items: center; font-size: 14px; font-weight: 600">Not now</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8e2a5a","options":["#8e2a5a","#6b3a7a","#a8476a"]},"sage":{"editor":"color","default":"#5e7a62","options":["#5e7a62","#7d9479","#3f5a46"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#8e2a5a';
+    const sage = this.props.sage ?? '#5e7a62';
+
+    return { accent, sage };
+  }
+}
+</script>
+</body>
+</html>

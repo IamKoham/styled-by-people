@@ -189,7 +189,7 @@
    "x": 880,
    "y": 0,
    "w": 1440,
-   "h": 4928,
+   "h": 5452,
    "title": "End-to-end flow",
    "page": "page-l2gd8w",
    "is_interactive": true
@@ -215,6 +215,144 @@
    "w": 390,
    "h": 844,
    "title": "Vote reveal"
+  },
+  "FirstBrief.dc.html": {
+   "x": 0,
+   "y": 12400,
+   "w": 390,
+   "h": 844,
+   "title": "First brief intro"
+  },
+  "LookEntered.dc.html": {
+   "x": 470,
+   "y": 12400,
+   "w": 390,
+   "h": 844,
+   "title": "Look entered"
+  },
+  "DoneToday.dc.html": {
+   "x": 940,
+   "y": 12400,
+   "w": 390,
+   "h": 844,
+   "title": "Done for today"
+  },
+  "ShareCard.dc.html": {
+   "x": 1410,
+   "y": 12400,
+   "w": 390,
+   "h": 844,
+   "title": "Share card"
+  },
+  "ShopLook.dc.html": {
+   "x": 1880,
+   "y": 12400,
+   "w": 390,
+   "h": 844,
+   "title": "Shop this look"
+  },
+  "ItemDetail.dc.html": {
+   "x": 2350,
+   "y": 12400,
+   "w": 390,
+   "h": 844,
+   "title": "Item detail"
+  },
+  "PurchaseResult.dc.html": {
+   "x": 2820,
+   "y": 12400,
+   "w": 390,
+   "h": 844,
+   "title": "Purchase result (outcome tweak)"
+  },
+  "Closet.dc.html": {
+   "x": 0,
+   "y": 13700,
+   "w": 390,
+   "h": 844,
+   "title": "Closet",
+   "is_interactive": true
+  },
+  "Saved.dc.html": {
+   "x": 470,
+   "y": 13700,
+   "w": 390,
+   "h": 844,
+   "title": "Saved",
+   "is_interactive": true
+  },
+  "Leaderboard.dc.html": {
+   "x": 940,
+   "y": 13700,
+   "w": 390,
+   "h": 844,
+   "title": "Leaderboard",
+   "is_interactive": true
+  },
+  "Series.dc.html": {
+   "x": 1410,
+   "y": 13700,
+   "w": 390,
+   "h": 844,
+   "title": "Series progress"
+  },
+  "EditProfile.dc.html": {
+   "x": 1880,
+   "y": 13700,
+   "w": 390,
+   "h": 844,
+   "title": "Edit profile",
+   "is_interactive": true
+  },
+  "Settings.dc.html": {
+   "x": 2350,
+   "y": 13700,
+   "w": 390,
+   "h": 844,
+   "title": "Settings",
+   "is_interactive": true
+  },
+  "Loading.dc.html": {
+   "x": 0,
+   "y": 15000,
+   "w": 390,
+   "h": 844,
+   "title": "Loading"
+  },
+  "Empty.dc.html": {
+   "x": 470,
+   "y": 15000,
+   "w": 390,
+   "h": 844,
+   "title": "Empty"
+  },
+  "Offline.dc.html": {
+   "x": 940,
+   "y": 15000,
+   "w": 390,
+   "h": 844,
+   "title": "Offline / error"
+  },
+  "PushPrompt.dc.html": {
+   "x": 1410,
+   "y": 15000,
+   "w": 390,
+   "h": 844,
+   "title": "Push permission"
+  },
+  "SeasonEnd.dc.html": {
+   "x": 1880,
+   "y": 15000,
+   "w": 390,
+   "h": 844,
+   "title": "Season end"
+  },
+  "Loan.dc.html": {
+   "x": 2350,
+   "y": 15000,
+   "w": 390,
+   "h": 844,
+   "title": "Sponsored loan"
   }
  },
  "order": [
@@ -244,6 +382,25 @@
   "ChallengeDetail.dc.html",
   "ReviewEnter.dc.html",
   "VoteReveal.dc.html",
+  "FirstBrief.dc.html",
+  "LookEntered.dc.html",
+  "DoneToday.dc.html",
+  "ShareCard.dc.html",
+  "ShopLook.dc.html",
+  "ItemDetail.dc.html",
+  "PurchaseResult.dc.html",
+  "Closet.dc.html",
+  "Saved.dc.html",
+  "Leaderboard.dc.html",
+  "Series.dc.html",
+  "EditProfile.dc.html",
+  "Settings.dc.html",
+  "Loading.dc.html",
+  "Empty.dc.html",
+  "Offline.dc.html",
+  "PushPrompt.dc.html",
+  "SeasonEnd.dc.html",
+  "Loan.dc.html",
   "Flow.dc.html"
  ],
  "notes": {
@@ -366,6 +523,54 @@
    "w": 320,
    "x": 1410,
    "y": 11100
+  },
+  "t9": {
+   "kind": "title1",
+   "maxW": 3610,
+   "text": "Round 8 · Core loop, finished",
+   "w": 240,
+   "x": 0,
+   "y": 12100
+  },
+  "n9": {
+   "fill": "pink",
+   "size": 24,
+   "text": "First brief replaces the plain jump into Styling after the starter kit. Look entered follows Review & enter. Done for today shows at the daily vote cap; voting can go on for fun. Shop this look and Item detail carry an Ad label for affiliate links. Purchase result has an outcome tweak: success / failed, no red.",
+   "w": 320,
+   "x": 3290,
+   "y": 12400
+  },
+  "t10": {
+   "kind": "title1",
+   "maxW": 3140,
+   "text": "Round 9 · Profile and account",
+   "w": 240,
+   "x": 0,
+   "y": 13400
+  },
+  "n10": {
+   "fill": "pink",
+   "size": 24,
+   "text": "Profile tabs open Closet and Saved; the gear opens Settings, the rank tile opens Leaderboard. Closet shows wears left per piece and loans. Delete account sits in Settings, low-key but always reachable (required by the App Store).",
+   "w": 320,
+   "x": 2820,
+   "y": 13700
+  },
+  "t11": {
+   "kind": "title1",
+   "maxW": 3140,
+   "text": "Round 10 · States",
+   "w": 240,
+   "x": 0,
+   "y": 14700
+  },
+  "n11": {
+   "fill": "pink",
+   "size": 24,
+   "text": "One example of each shared pattern. Push permission asks after the first entry, never at launch. Season end keeps closet, coins and Tags; stars and rank reset. Loan: borrowed free for a brief, keep it at a discount or let it go.",
+   "w": 320,
+   "x": 2820,
+   "y": 15000
   }
  },
  "designSystems": [],
@@ -385,6 +590,12 @@
   "t7",
   "n7",
   "t8",
-  "n8"
+  "n8",
+  "t9",
+  "n9",
+  "t10",
+  "n10",
+  "t11",
+  "n11"
  ]
 }
